@@ -43,6 +43,7 @@ export function GalleryContactPage({ onNavigate }: GalleryContactPageProps) {
   const [senderName, setSenderName] = useState('');
   const [senderAffiliation, setSenderAffiliation] = useState('');
   const [inquiryCategory, setInquiryCategory] = useState('Academic & Research Collaboration');
+  const [selectedSlot, setSelectedSlot] = useState('Thursday · 16:00 – 17:00 IST');
   const [messageBody, setMessageBody] = useState('');
   const [submittedRecord, setSubmittedRecord] = useState<string | null>(null);
 
@@ -67,10 +68,11 @@ export function GalleryContactPage({ onNavigate }: GalleryContactPageProps) {
     const summary = [
       'ACADEMIC INQUIRY RECORD (SAMPLE PORTFOLIO)',
       '------------------------------------------------------------',
-      `Recipient:    ${profile.fullName}`,
-      `Category:     ${inquiryCategory}`,
-      `From:         ${senderName.trim()}${senderAffiliation.trim() ? ` (${senderAffiliation.trim()})` : ''}`,
-      `Generated:    ${new Date().toLocaleString()}`,
+      `Recipient:      ${profile.fullName}`,
+      `Category:       ${inquiryCategory}`,
+      `Preferred Slot: ${selectedSlot}`,
+      `From:           ${senderName.trim()}${senderAffiliation.trim() ? ` (${senderAffiliation.trim()})` : ''}`,
+      `Generated:      ${new Date().toLocaleString()}`,
       '',
       'Message:',
       messageBody.trim(),
@@ -346,6 +348,35 @@ export function GalleryContactPage({ onNavigate }: GalleryContactPageProps) {
                     <option>Doctoral / Postgraduate Supervision</option>
                     <option>Accreditation &amp; Governance Advisory</option>
                   </select>
+                </div>
+
+                <div>
+                  <span className="block text-xs font-medium text-[#173F35] mb-1.5">
+                    Preferred Office Consultation Window (Sample Slots)
+                  </span>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    {[
+                      'Monday · 11:00 – 12:00 IST',
+                      'Wednesday · 11:30 – 12:30 IST',
+                      'Thursday · 16:00 – 17:00 IST',
+                    ].map((slot) => {
+                      const active = selectedSlot === slot;
+                      return (
+                        <button
+                          key={slot}
+                          type="button"
+                          onClick={() => setSelectedSlot(slot)}
+                          className={`px-3 py-2 text-left text-xs border transition-colors ${
+                            active
+                              ? 'bg-[#173F35] text-[#F5F0E6] border-[#173F35]'
+                              : 'bg-[#EDE6D8]/55 text-[#26332F] border-[#D8D0C2] hover:border-[#BD8056]'
+                          }`}
+                        >
+                          {slot}
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
 
                 <div>

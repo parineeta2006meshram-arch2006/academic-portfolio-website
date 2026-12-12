@@ -11,6 +11,7 @@ import {
   StaggerItem,
 } from '../components/MotionPrimitives';
 import { PageCrossLinks } from '../components/PageShell';
+import { AcademicCommandCentre } from '../components/AcademicCommandCentre';
 
 interface HomePageProps {
   onNavigate: (page: PageRoute) => void;
@@ -89,6 +90,12 @@ export function HomePage({ onNavigate, onOpenCV }: HomePageProps) {
               <div className="mt-10 pt-5 border-t border-[#D8D0C2] flex flex-wrap items-center justify-between gap-4 text-xs text-[#26332F]/70">
                 <span>{profile.honorific}</span>
                 <div className="flex flex-wrap items-center gap-4">
+                  <a
+                    href="#academic-command-centre"
+                    className="font-medium text-[#173F35] hover:text-[#8E5630] underline underline-offset-4 transition-colors"
+                  >
+                    Command Centre
+                  </a>
                   <button
                     type="button"
                     onClick={() => onNavigate('about')}
@@ -155,6 +162,9 @@ export function HomePage({ onNavigate, onOpenCV }: HomePageProps) {
           </div>
         </div>
       </section>
+
+      {/* INTERACTIVE ACADEMIC COMMAND CENTRE */}
+      <AcademicCommandCentre onNavigate={onNavigate} onOpenCV={onOpenCV} />
 
       {/* 3. ACADEMIC EXPERIENCE & CREDENTIALS */}
       <section className="py-16 lg:py-24 border-b border-[#D8D0C2]">

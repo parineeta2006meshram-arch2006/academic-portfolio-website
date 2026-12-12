@@ -222,6 +222,34 @@ export function TeachingPage({ onNavigate }: TeachingPageProps) {
               );
             })}
           </div>
+
+          {/* Weekly Instruction & Colloquium Timetable */}
+          <div className="p-6 bg-[#F5F0E6] border border-[#D8D0C2] space-y-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="font-serif text-xl font-semibold text-[#173F35]">
+                Weekly Instruction &amp; Research Clinic Schedule (Sample Term)
+              </h3>
+              <span className="text-xs font-mono text-[#8E5630]">Academic Block A &amp; B</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              {[
+                { day: 'Monday', slot: '10:30 – 12:00', title: 'CS 601 · Distributed Systems' },
+                { day: 'Tuesday', slot: '14:00 – 16:00', title: 'CS 402 · Kernel Lab' },
+                { day: 'Wednesday', slot: '11:00 – 12:30', title: 'CS 514 · Cyber-Physical' },
+                { day: 'Thursday', slot: '16:00 – 17:30', title: 'Doctoral Research Clinic' },
+                { day: 'Friday', slot: '14:30 – 16:30', title: 'CS 308 & Office Hours' },
+              ].map((row) => (
+                <div
+                  key={row.day}
+                  className="p-3.5 bg-[#EDE6D8] border border-[#D8D0C2] space-y-1"
+                >
+                  <p className="text-xs font-semibold text-[#173F35]">{row.day}</p>
+                  <p className="font-mono text-[11px] text-[#8E5630] tabular-nums">{row.slot}</p>
+                  <p className="text-xs text-[#26332F]/85 leading-snug">{row.title}</p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
