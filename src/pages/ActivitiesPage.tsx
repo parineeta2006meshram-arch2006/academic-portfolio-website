@@ -42,16 +42,16 @@ export function ActivitiesPage({ onNavigate }: ActivitiesPageProps) {
       />
 
       {/* CONTEXTUAL EDITORIAL INTRO */}
-      <section className="py-16 lg:py-20 border-b border-[#D8D0C2]">
+      <section className="py-16 lg:py-20 border-b border-[#D8D0C2] dark:border-[#2C473F]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <Reveal className="lg:col-span-6 space-y-5">
-            <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8E5630]">
+            <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8E5630] dark:text-[#BD8056]">
               01. Peer &amp; Civic Stewardship
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#173F35] text-balance">
+            <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#173F35] dark:text-[#F5F0E6] text-balance">
               Contributing to the Broader Academic &amp; Engineering Ecosystem
             </h2>
-            <p className="text-sm sm:text-base text-[#26332F]/85 leading-[1.75]">
+            <p className="text-sm sm:text-base text-[#26332F]/85 dark:text-[#E7E1D6]/85 leading-[1.75]">
               Academic leadership extends beyond a single campus through rigorous peer review,
               inter-university accreditation audits, doctoral thesis examinations, and translational
               innovation mentorship at regional incubation studios.
@@ -74,16 +74,16 @@ export function ActivitiesPage({ onNavigate }: ActivitiesPageProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
-              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8E5630]">
+              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8E5630] dark:text-[#BD8056]">
                 02. Service Directory
               </p>
-              <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#173F35]">
+              <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#173F35] dark:text-[#F5F0E6]">
                 Editorial, Accreditation &amp; Society Appointments
               </h2>
             </div>
 
             <div
-              className="flex flex-wrap gap-1.5 p-1 bg-[#EDE6D8] border border-[#D8D0C2]"
+              className="flex flex-wrap gap-1.5 p-1 bg-[#EDE6D8] dark:bg-[#1A332C] border border-[#D8D0C2] dark:border-[#2C473F]"
               role="tablist"
               aria-label="Filter professional activities"
             >
@@ -98,8 +98,8 @@ export function ActivitiesPage({ onNavigate }: ActivitiesPageProps) {
                     onClick={() => setFilter(cat)}
                     className={`px-3 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                       active
-                        ? 'bg-[#173F35] text-[#F5F0E6]'
-                        : 'text-[#26332F]/80 hover:text-[#173F35]'
+                        ? 'bg-[#173F35] dark:bg-[#BD8056] text-[#F5F0E6] dark:text-[#132520]'
+                        : 'text-[#26332F]/80 dark:text-[#E7E1D6]/80 hover:text-[#173F35] dark:hover:text-[#F5F0E6]'
                     }`}
                   >
                     {cat === 'All' ? 'All Contributions' : cat}
@@ -113,18 +113,24 @@ export function ActivitiesPage({ onNavigate }: ActivitiesPageProps) {
             {filteredActivities.map((act) => (
               <StaggerItem
                 key={act.id}
-                className="p-6 sm:p-8 bg-[#EDE6D8] border border-[#D8D0C2] flex flex-col justify-between space-y-5"
+                className="p-6 sm:p-8 bg-[#EDE6D8] dark:bg-[#1A332C] border border-[#D8D0C2] dark:border-[#2C473F] flex flex-col justify-between space-y-5"
               >
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="font-medium text-[#8E5630]">{act.category}</span>
-                    <span className="font-mono text-[#26332F]/75 tabular-nums">{act.period}</span>
+                    <span className="font-medium text-[#8E5630] dark:text-[#BD8056]">
+                      {act.category}
+                    </span>
+                    <span className="font-mono text-[#26332F]/75 dark:text-[#E7E1D6]/75 tabular-nums">
+                      {act.period}
+                    </span>
                   </div>
-                  <h3 className="font-serif text-2xl font-semibold text-[#173F35]">{act.role}</h3>
-                  <p className="text-xs font-medium uppercase tracking-wider text-[#26332F]/75">
+                  <h3 className="font-serif text-2xl font-semibold text-[#173F35] dark:text-[#F5F0E6]">
+                    {act.role}
+                  </h3>
+                  <p className="text-xs font-medium uppercase tracking-wider text-[#26332F]/75 dark:text-[#E7E1D6]/75">
                     {act.organization}
                   </p>
-                  <p className="text-sm text-[#26332F]/85 leading-relaxed pt-1">
+                  <p className="text-sm text-[#26332F]/85 dark:text-[#E7E1D6]/85 leading-relaxed pt-1">
                     {act.description}
                   </p>
                 </div>

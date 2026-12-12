@@ -56,20 +56,20 @@ export function TeachingPage({ onNavigate }: TeachingPageProps) {
       />
 
       {/* TEACHING PHILOSOPHY & PEDAGOGICAL PILLARS */}
-      <section className="py-16 lg:py-24 border-b border-[#D8D0C2]">
+      <section className="py-16 lg:py-24 border-b border-[#D8D0C2] dark:border-[#2C473F]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
             <Reveal className="lg:col-span-6 space-y-6 flex flex-col justify-center">
               <div>
-                <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8E5630]">
+                <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8E5630] dark:text-[#BD8056]">
                   01. Teaching Philosophy
                 </p>
-                <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#173F35] text-balance">
+                <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#173F35] dark:text-[#F5F0E6] text-balance">
                   {teaching.philosophyHeadline}
                 </h2>
               </div>
 
-              <div className="space-y-4 text-[15px] sm:text-base text-[#26332F]/90 leading-[1.75]">
+              <div className="space-y-4 text-[15px] sm:text-base text-[#26332F]/90 dark:text-[#E7E1D6]/90 leading-[1.75]">
                 {teaching.philosophyParagraphs.map((para, i) => (
                   <p key={i} className={i === 0 ? 'editorial-dropcap' : ''}>
                     {para}
@@ -93,13 +93,17 @@ export function TeachingPage({ onNavigate }: TeachingPageProps) {
             {teaching.pedagogicalPillars.map((pillar, i) => (
               <StaggerItem
                 key={pillar.title}
-                className="p-6 bg-[#EDE6D8] border border-[#D8D0C2] space-y-2"
+                className="p-6 bg-[#EDE6D8] dark:bg-[#1A332C] border border-[#D8D0C2] dark:border-[#2C473F] space-y-2"
               >
-                <span className="font-mono text-xs text-[#8E5630] tabular-nums">
+                <span className="font-mono text-xs text-[#8E5630] dark:text-[#BD8056] tabular-nums">
                   Principle 0{i + 1}
                 </span>
-                <h3 className="font-serif text-xl font-semibold text-[#173F35]">{pillar.title}</h3>
-                <p className="text-sm text-[#26332F]/85 leading-relaxed">{pillar.summary}</p>
+                <h3 className="font-serif text-xl font-semibold text-[#173F35] dark:text-[#F5F0E6]">
+                  {pillar.title}
+                </h3>
+                <p className="text-sm text-[#26332F]/85 dark:text-[#E7E1D6]/85 leading-relaxed">
+                  {pillar.summary}
+                </p>
               </StaggerItem>
             ))}
           </StaggerContainer>
@@ -107,20 +111,20 @@ export function TeachingPage({ onNavigate }: TeachingPageProps) {
       </section>
 
       {/* COURSES TAUGHT */}
-      <section className="py-16 lg:py-24 border-b border-[#D8D0C2]">
+      <section className="py-16 lg:py-24 border-b border-[#D8D0C2] dark:border-[#2C473F]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
-              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8E5630]">
+              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8E5630] dark:text-[#BD8056]">
                 02. Curriculum &amp; Instruction
               </p>
-              <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#173F35]">
+              <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#173F35] dark:text-[#F5F0E6]">
                 Courses Taught
               </h2>
             </div>
 
             <div
-              className="flex flex-wrap gap-1.5 p-1 bg-[#EDE6D8] border border-[#D8D0C2]"
+              className="flex flex-wrap gap-1.5 p-1 bg-[#EDE6D8] dark:bg-[#1A332C] border border-[#D8D0C2] dark:border-[#2C473F]"
               role="tablist"
               aria-label="Filter courses by level"
             >
@@ -136,8 +140,8 @@ export function TeachingPage({ onNavigate }: TeachingPageProps) {
                       onClick={() => setCourseFilter(lvl)}
                       className={`px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                         active
-                          ? 'bg-[#173F35] text-[#F5F0E6]'
-                          : 'text-[#26332F]/80 hover:text-[#173F35]'
+                          ? 'bg-[#173F35] dark:bg-[#BD8056] text-[#F5F0E6] dark:text-[#132520]'
+                          : 'text-[#26332F]/80 dark:text-[#E7E1D6]/80 hover:text-[#173F35] dark:hover:text-[#F5F0E6]'
                       }`}
                     >
                       {lvl === 'All' ? 'All Courses' : lvl}
@@ -154,21 +158,23 @@ export function TeachingPage({ onNavigate }: TeachingPageProps) {
               return (
                 <div
                   key={course.id}
-                  className="p-6 sm:p-7 bg-[#EDE6D8] border border-[#D8D0C2] flex flex-col justify-between space-y-5"
+                  className="p-6 sm:p-7 bg-[#EDE6D8] dark:bg-[#1A332C] border border-[#D8D0C2] dark:border-[#2C473F] flex flex-col justify-between space-y-5"
                 >
                   <div className="space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <span className="font-mono font-semibold text-[#8E5630]">{course.code}</span>
-                      <span className="text-[#26332F]/75">
+                      <span className="font-mono font-semibold text-[#8E5630] dark:text-[#BD8056]">
+                        {course.code}
+                      </span>
+                      <span className="text-[#26332F]/75 dark:text-[#E7E1D6]/75">
                         {course.level} · {course.term} · {course.credits}
                       </span>
                     </div>
 
-                    <h3 className="font-serif text-2xl font-semibold text-[#173F35]">
+                    <h3 className="font-serif text-2xl font-semibold text-[#173F35] dark:text-[#F5F0E6]">
                       {course.title}
                     </h3>
 
-                    <p className="text-sm text-[#26332F]/85 leading-relaxed">
+                    <p className="text-sm text-[#26332F]/85 dark:text-[#E7E1D6]/85 leading-relaxed">
                       {course.description}
                     </p>
                   </div>
@@ -180,7 +186,7 @@ export function TeachingPage({ onNavigate }: TeachingPageProps) {
                         setExpandedCourseId((prev) => (prev === course.id ? null : course.id))
                       }
                       aria-expanded={isOpen}
-                      className="inline-flex items-center gap-2 text-xs font-semibold text-[#173F35] hover:text-[#8E5630] transition-colors"
+                      className="inline-flex items-center gap-2 text-xs font-semibold text-[#173F35] dark:text-[#F5F0E6] hover:text-[#8E5630] dark:hover:text-[#BD8056] transition-colors"
                     >
                       <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>{isOpen ? 'Hide Syllabus Outline' : 'View Syllabus Outline'}</span>
@@ -199,19 +205,19 @@ export function TeachingPage({ onNavigate }: TeachingPageProps) {
                           animate={{ opacity: 1, y: 0 }}
                           exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
                           transition={{ duration: 0.2 }}
-                          className="pt-4 border-t border-[#D8D0C2] space-y-3"
+                          className="pt-4 border-t border-[#D8D0C2] dark:border-[#2C473F] space-y-3"
                         >
-                          <ul className="space-y-1.5 text-xs text-[#26332F]/90">
+                          <ul className="space-y-1.5 text-xs text-[#26332F]/90 dark:text-[#E7E1D6]/90">
                             {course.syllabusTopics.map((topic, idx) => (
                               <li key={idx} className="flex items-start gap-2">
-                                <span className="font-mono text-[#8E5630] tabular-nums">
+                                <span className="font-mono text-[#8E5630] dark:text-[#BD8056] tabular-nums">
                                   0{idx + 1}.
                                 </span>
                                 <span>{topic}</span>
                               </li>
                             ))}
                           </ul>
-                          <p className="text-xs font-serif italic text-[#26332F]/75 pt-1">
+                          <p className="text-xs font-serif italic text-[#26332F]/75 dark:text-[#E7E1D6]/75 pt-1">
                             Assessment: {course.assessmentModel}
                           </p>
                         </motion.div>
@@ -224,12 +230,14 @@ export function TeachingPage({ onNavigate }: TeachingPageProps) {
           </div>
 
           {/* Weekly Instruction & Colloquium Timetable */}
-          <div className="p-6 bg-[#F5F0E6] border border-[#D8D0C2] space-y-4">
+          <div className="p-6 bg-[#F5F0E6] dark:bg-[#1A332C] border border-[#D8D0C2] dark:border-[#2C473F] space-y-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h3 className="font-serif text-xl font-semibold text-[#173F35]">
+              <h3 className="font-serif text-xl font-semibold text-[#173F35] dark:text-[#F5F0E6]">
                 Weekly Instruction &amp; Research Clinic Schedule (Sample Term)
               </h3>
-              <span className="text-xs font-mono text-[#8E5630]">Academic Block A &amp; B</span>
+              <span className="text-xs font-mono text-[#8E5630] dark:text-[#BD8056]">
+                Academic Block A &amp; B
+              </span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
               {[
@@ -241,11 +249,17 @@ export function TeachingPage({ onNavigate }: TeachingPageProps) {
               ].map((row) => (
                 <div
                   key={row.day}
-                  className="p-3.5 bg-[#EDE6D8] border border-[#D8D0C2] space-y-1"
+                  className="p-3.5 bg-[#EDE6D8] dark:bg-[#132520] border border-[#D8D0C2] dark:border-[#2C473F] space-y-1"
                 >
-                  <p className="text-xs font-semibold text-[#173F35]">{row.day}</p>
-                  <p className="font-mono text-[11px] text-[#8E5630] tabular-nums">{row.slot}</p>
-                  <p className="text-xs text-[#26332F]/85 leading-snug">{row.title}</p>
+                  <p className="text-xs font-semibold text-[#173F35] dark:text-[#F5F0E6]">
+                    {row.day}
+                  </p>
+                  <p className="font-mono text-[11px] text-[#8E5630] dark:text-[#BD8056] tabular-nums">
+                    {row.slot}
+                  </p>
+                  <p className="text-xs text-[#26332F]/85 dark:text-[#E7E1D6]/85 leading-snug">
+                    {row.title}
+                  </p>
                 </div>
               ))}
             </div>
@@ -254,21 +268,21 @@ export function TeachingPage({ onNavigate }: TeachingPageProps) {
       </section>
 
       {/* MENTORSHIP PREVIEW */}
-      <section className="py-16 lg:py-24 border-b border-[#D8D0C2]">
+      <section className="py-16 lg:py-24 border-b border-[#D8D0C2] dark:border-[#2C473F]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <Reveal className="flex flex-wrap items-end justify-between gap-4">
             <div className="max-w-2xl">
-              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8E5630]">
+              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8E5630] dark:text-[#BD8056]">
                 03. Mentorship &amp; Supervision
               </p>
-              <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#173F35]">
+              <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#173F35] dark:text-[#F5F0E6]">
                 Doctoral, Postgraduate &amp; Honors Scholars
               </h2>
             </div>
             <button
               type="button"
               onClick={() => onNavigate('mentorship')}
-              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-[#173F35] hover:text-[#8E5630] transition-colors"
+              className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-[#173F35] dark:text-[#F5F0E6] hover:text-[#8E5630] dark:hover:text-[#BD8056] transition-colors"
             >
               <span>Full Mentorship Dossier</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -279,21 +293,24 @@ export function TeachingPage({ onNavigate }: TeachingPageProps) {
             {teaching.scholars.map((sch) => (
               <StaggerItem
                 key={sch.id}
-                className="p-6 bg-[#F5F0E6] border border-[#D8D0C2] flex flex-col justify-between space-y-4"
+                className="p-6 bg-[#F5F0E6] dark:bg-[#1A332C] border border-[#D8D0C2] dark:border-[#2C473F] flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between gap-2 text-xs text-[#8E5630]">
+                  <div className="flex items-center justify-between gap-2 text-xs text-[#8E5630] dark:text-[#BD8056]">
                     <span className="font-medium">{sch.program}</span>
                     <span className="font-mono tabular-nums">{sch.year}</span>
                   </div>
-                  <h3 className="font-serif text-xl font-semibold text-[#173F35]">
+                  <h3 className="font-serif text-xl font-semibold text-[#173F35] dark:text-[#F5F0E6]">
                     {sch.scholarName}
                   </h3>
-                  <p className="text-sm text-[#26332F]/90 leading-relaxed">“{sch.thesisTitle}”</p>
+                  <p className="text-sm text-[#26332F]/90 dark:text-[#E7E1D6]/90 leading-relaxed">
+                    “{sch.thesisTitle}”
+                  </p>
                 </div>
 
-                <div className="pt-3 border-t border-[#D8D0C2] text-xs text-[#26332F]/75">
-                  <span className="font-medium text-[#173F35]">Outcome:</span> {sch.outcome}
+                <div className="pt-3 border-t border-[#D8D0C2] dark:border-[#2C473F] text-xs text-[#26332F]/75 dark:text-[#E7E1D6]/75">
+                  <span className="font-medium text-[#173F35] dark:text-[#F5F0E6]">Outcome:</span>{' '}
+                  {sch.outcome}
                 </div>
               </StaggerItem>
             ))}
@@ -302,24 +319,24 @@ export function TeachingPage({ onNavigate }: TeachingPageProps) {
       </section>
 
       {/* WORKSHOPS & CONFERENCES PREVIEW */}
-      <section className="py-16 lg:py-24 border-b border-[#D8D0C2]">
+      <section className="py-16 lg:py-24 border-b border-[#D8D0C2] dark:border-[#2C473F]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <Reveal className="lg:col-span-5 space-y-4">
-              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8E5630]">
+              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8E5630] dark:text-[#BD8056]">
                 04. Symposia &amp; Lectures
               </p>
-              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#173F35] text-balance">
+              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#173F35] dark:text-[#F5F0E6] text-balance">
                 Workshops, Keynotes &amp; Academic Events
               </h2>
-              <p className="text-sm sm:text-base text-[#26332F]/85 leading-relaxed">
+              <p className="text-sm sm:text-base text-[#26332F]/85 dark:text-[#E7E1D6]/85 leading-relaxed">
                 Selected plenary addresses, technical committee chairs, and faculty pedagogical
                 workshops convened across partner institutions.
               </p>
               <button
                 type="button"
                 onClick={() => onNavigate('conferences')}
-                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-[#173F35] hover:text-[#8E5630] transition-colors"
+                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-[#173F35] dark:text-[#F5F0E6] hover:text-[#8E5630] dark:hover:text-[#BD8056] transition-colors"
               >
                 <span>Explore Conferences &amp; Lectures</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -343,16 +360,16 @@ export function TeachingPage({ onNavigate }: TeachingPageProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
-              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8E5630]">
+              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8E5630] dark:text-[#BD8056]">
                 05. Visual Archive
               </p>
-              <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#173F35]">
+              <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#173F35] dark:text-[#F5F0E6]">
                 Media &amp; Photograph Gallery
               </h2>
             </div>
 
             <div
-              className="flex flex-wrap gap-1.5 p-1 bg-[#EDE6D8] border border-[#D8D0C2]"
+              className="flex flex-wrap gap-1.5 p-1 bg-[#EDE6D8] dark:bg-[#1A332C] border border-[#D8D0C2] dark:border-[#2C473F]"
               role="tablist"
               aria-label="Filter gallery photographs"
             >
@@ -370,8 +387,8 @@ export function TeachingPage({ onNavigate }: TeachingPageProps) {
                     }}
                     className={`px-3 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                       active
-                        ? 'bg-[#173F35] text-[#F5F0E6]'
-                        : 'text-[#26332F]/80 hover:text-[#173F35]'
+                        ? 'bg-[#173F35] dark:bg-[#BD8056] text-[#F5F0E6] dark:text-[#132520]'
+                        : 'text-[#26332F]/80 dark:text-[#E7E1D6]/80 hover:text-[#173F35] dark:hover:text-[#F5F0E6]'
                     }`}
                   >
                     {cat === 'All' ? 'All Media' : cat}
@@ -388,12 +405,14 @@ export function TeachingPage({ onNavigate }: TeachingPageProps) {
                 type="button"
                 layout={!prefersReduced}
                 onClick={() => setLightboxIndex(idx)}
-                className="group text-left bg-[#EDE6D8] border border-[#D8D0C2] hover:border-[#BD8056] transition-colors flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#173F35]"
+                className="group text-left bg-[#EDE6D8] dark:bg-[#1A332C] border border-[#D8D0C2] dark:border-[#2C473F] hover:border-[#BD8056] transition-colors flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#173F35] dark:focus-visible:outline-[#BD8056]"
               >
-                <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#D8D0C2]">
+                <div className="relative w-full aspect-[4/3] overflow-hidden bg-[#D8D0C2] dark:bg-[#132520]">
                   <img
                     src={item.image}
                     alt={item.title}
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   />
@@ -406,15 +425,15 @@ export function TeachingPage({ onNavigate }: TeachingPageProps) {
                 </div>
 
                 <div className="p-5 space-y-1.5">
-                  <div className="flex items-center gap-2 text-xs text-[#8E5630]">
+                  <div className="flex items-center gap-2 text-xs text-[#8E5630] dark:text-[#BD8056]">
                     <span>{item.category}</span>
                     <span aria-hidden="true">·</span>
                     <span className="font-mono tabular-nums">{item.date}</span>
                   </div>
-                  <h3 className="font-serif text-xl font-semibold text-[#173F35] leading-snug">
+                  <h3 className="font-serif text-xl font-semibold text-[#173F35] dark:text-[#F5F0E6] leading-snug">
                     {item.title}
                   </h3>
-                  <p className="text-xs text-[#26332F]/75">{item.location}</p>
+                  <p className="text-xs text-[#26332F]/75 dark:text-[#E7E1D6]/75">{item.location}</p>
                 </div>
               </motion.button>
             ))}

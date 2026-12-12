@@ -21,8 +21,18 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('academic-portfolio-theme');
+          if (saved === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-[#F5F0E6] text-[#26332F] antialiased selection:bg-[#173F35] selection:text-[#F5F0E6]">
+  <body class="bg-[#F5F0E6] dark:bg-[#132520] text-[#26332F] dark:text-[#F5F0E6] antialiased selection:bg-[#173F35] selection:text-[#F5F0E6] dark:selection:bg-[#BD8056] dark:selection:text-[#132520]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

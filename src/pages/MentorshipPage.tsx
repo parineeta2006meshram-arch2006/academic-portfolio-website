@@ -43,7 +43,7 @@ export function MentorshipPage({ onNavigate }: MentorshipPageProps) {
       />
 
       {/* SUPERVISION METRICS */}
-      <section className="bg-[#173F35] text-[#F5F0E6] border-b border-[#26332F]">
+      <section className="bg-[#173F35] dark:bg-[#0D1E19] text-[#F5F0E6] border-b border-[#26332F] dark:border-[#2C473F]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 lg:gap-0 lg:divide-x lg:divide-[#F5F0E6]/15">
             <div className="lg:pr-8">
@@ -72,14 +72,14 @@ export function MentorshipPage({ onNavigate }: MentorshipPageProps) {
       </section>
 
       {/* SUPERVISION METHODOLOGY + SEMINAR PHOTO */}
-      <section className="py-16 lg:py-24 border-b border-[#D8D0C2]">
+      <section className="py-16 lg:py-24 border-b border-[#D8D0C2] dark:border-[#2C473F]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
           <Reveal className="lg:col-span-6 space-y-6 flex flex-col justify-between">
             <div className="space-y-3">
-              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8E5630]">
+              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8E5630] dark:text-[#BD8056]">
                 01. Supervision Framework
               </p>
-              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#173F35]">
+              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#173F35] dark:text-[#F5F0E6]">
                 Three-Stage Scholarly Mentorship Model
               </h2>
             </div>
@@ -88,17 +88,19 @@ export function MentorshipPage({ onNavigate }: MentorshipPageProps) {
               {teaching.supervisionFramework.map((stage) => (
                 <div
                   key={stage.step}
-                  className="p-5 bg-[#EDE6D8] border border-[#D8D0C2] space-y-1.5"
+                  className="p-5 bg-[#EDE6D8] dark:bg-[#1A332C] border border-[#D8D0C2] dark:border-[#2C473F] space-y-1.5"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="font-mono text-xs font-semibold text-[#8E5630] tabular-nums">
+                    <span className="font-mono text-xs font-semibold text-[#8E5630] dark:text-[#BD8056] tabular-nums">
                       Stage {stage.step}
                     </span>
-                    <h3 className="font-serif text-xl font-semibold text-[#173F35]">
+                    <h3 className="font-serif text-xl font-semibold text-[#173F35] dark:text-[#F5F0E6]">
                       {stage.title}
                     </h3>
                   </div>
-                  <p className="text-sm text-[#26332F]/85 leading-relaxed">{stage.detail}</p>
+                  <p className="text-sm text-[#26332F]/85 dark:text-[#E7E1D6]/85 leading-relaxed">
+                    {stage.detail}
+                  </p>
                 </div>
               ))}
             </div>
@@ -117,20 +119,20 @@ export function MentorshipPage({ onNavigate }: MentorshipPageProps) {
       </section>
 
       {/* FILTERABLE SCHOLARS DIRECTORY */}
-      <section className="py-16 lg:py-24 border-b border-[#D8D0C2]">
+      <section className="py-16 lg:py-24 border-b border-[#D8D0C2] dark:border-[#2C473F]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
-              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8E5630]">
+              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8E5630] dark:text-[#BD8056]">
                 02. Supervised Cohort
               </p>
-              <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#173F35]">
+              <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#173F35] dark:text-[#F5F0E6]">
                 Dissertations, Theses &amp; Alumni Placements
               </h2>
             </div>
 
             <div
-              className="flex flex-wrap gap-1.5 p-1 bg-[#EDE6D8] border border-[#D8D0C2]"
+              className="flex flex-wrap gap-1.5 p-1 bg-[#EDE6D8] dark:bg-[#1A332C] border border-[#D8D0C2] dark:border-[#2C473F]"
               role="tablist"
               aria-label="Filter mentored scholars by programme"
             >
@@ -145,8 +147,8 @@ export function MentorshipPage({ onNavigate }: MentorshipPageProps) {
                     onClick={() => setProgramFilter(prog)}
                     className={`px-3 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                       active
-                        ? 'bg-[#173F35] text-[#F5F0E6]'
-                        : 'text-[#26332F]/80 hover:text-[#173F35]'
+                        ? 'bg-[#173F35] dark:bg-[#BD8056] text-[#F5F0E6] dark:text-[#132520]'
+                        : 'text-[#26332F]/80 dark:text-[#E7E1D6]/80 hover:text-[#173F35] dark:hover:text-[#F5F0E6]'
                     }`}
                   >
                     {prog === 'All' ? 'All Scholars' : prog}
@@ -160,24 +162,27 @@ export function MentorshipPage({ onNavigate }: MentorshipPageProps) {
             {filteredScholars.map((sch) => (
               <StaggerItem
                 key={sch.id}
-                className="p-6 bg-[#F5F0E6] border border-[#D8D0C2] flex flex-col justify-between space-y-4"
+                className="p-6 bg-[#F5F0E6] dark:bg-[#1A332C] border border-[#D8D0C2] dark:border-[#2C473F] flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between gap-2 text-xs text-[#8E5630]">
+                  <div className="flex items-center justify-between gap-2 text-xs text-[#8E5630] dark:text-[#BD8056]">
                     <span className="font-medium">{sch.program}</span>
                     <span className="font-mono tabular-nums">{sch.year}</span>
                   </div>
-                  <h3 className="font-serif text-xl font-semibold text-[#173F35]">
+                  <h3 className="font-serif text-xl font-semibold text-[#173F35] dark:text-[#F5F0E6]">
                     {sch.scholarName}
                   </h3>
-                  <p className="text-xs text-[#26332F]/70">Focus: {sch.researchArea}</p>
-                  <p className="text-sm text-[#26332F]/90 leading-relaxed pt-1">
+                  <p className="text-xs text-[#26332F]/70 dark:text-[#E7E1D6]/70">
+                    Focus: {sch.researchArea}
+                  </p>
+                  <p className="text-sm text-[#26332F]/90 dark:text-[#E7E1D6]/90 leading-relaxed pt-1">
                     “{sch.thesisTitle}”
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-[#D8D0C2] text-xs text-[#26332F]/80">
-                  <span className="font-medium text-[#173F35]">Outcome:</span> {sch.outcome}
+                <div className="pt-3 border-t border-[#D8D0C2] dark:border-[#2C473F] text-xs text-[#26332F]/80 dark:text-[#E7E1D6]/80">
+                  <span className="font-medium text-[#173F35] dark:text-[#F5F0E6]">Outcome:</span>{' '}
+                  {sch.outcome}
                 </div>
               </StaggerItem>
             ))}
@@ -188,7 +193,7 @@ export function MentorshipPage({ onNavigate }: MentorshipPageProps) {
       {/* PROSPECTIVE SCHOLARS CALLOUT */}
       <section className="py-14 lg:py-18">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="p-8 sm:p-10 bg-[#173F35] text-[#F5F0E6] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="p-8 sm:p-10 bg-[#173F35] dark:bg-[#0D1E19] border border-transparent dark:border-[#2C473F] text-[#F5F0E6] flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
               <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#BD8056]">
                 Prospective Researchers
@@ -204,7 +209,7 @@ export function MentorshipPage({ onNavigate }: MentorshipPageProps) {
             <button
               type="button"
               onClick={() => onNavigate('contact')}
-              className="inline-flex items-center gap-2 px-6 py-3 bg-[#BD8056] text-[#173F35] text-xs font-semibold hover:bg-[#F5F0E6] transition-colors whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-[#BD8056] text-[#132520] text-xs font-semibold hover:bg-[#F5F0E6] transition-colors whitespace-nowrap shrink-0"
             >
               <span>Submit Supervision Inquiry</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />

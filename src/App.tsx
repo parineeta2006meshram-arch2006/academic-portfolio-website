@@ -38,10 +38,32 @@ function parseRouteFromHash(): PageRoute {
   return 'home';
 }
 
+const THEME_STORAGE_KEY = 'academic-portfolio-theme';
+
+function getInitialTheme(): 'light' | 'dark' {
+  if (typeof window === 'undefined') return 'light';
+  try {
+    return window.localStorage.getItem(THEME_STORAGE_KEY) === 'dark' ? 'dark' : 'light';
+  } catch {
+    return 'light';
+  }
+}
+
 export default function App() {
   const [activePage, setActivePage] = useState<PageRoute>(() => parseRouteFromHash());
   const [cvModalOpen, setCvModalOpen] = useState(false);
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => getInitialTheme());
   const prefersReduced = useReducedMotion();
+
+  useEffect(() => {
+    const isDark = theme === 'dark';
+    document.documentElement.classList.toggle('dark', isDark);
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch {
+      // Ignore storage failures in restricted contexts
+    }
+  }, [theme]);
 
   useEffect(() => {
     const onHashChange = () => {
@@ -64,13 +86,19 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
   };
 
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F0E6] text-[#26332F]">
+    <div className="min-h-screen flex flex-col bg-[#F5F0E6] dark:bg-[#132520] text-[#26332F] dark:text-[#F5F0E6] transition-colors duration-200">
       <ScrollProgressBar />
       <Navbar
         activePage={activePage}
         onNavigate={handleNavigate}
         onOpenCV={() => setCvModalOpen(true)}
+        theme={theme}
+        onToggleTheme={toggleTheme}
       />
 
       <main className="flex-1">

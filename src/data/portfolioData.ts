@@ -41,10 +41,10 @@ export const portfolioData: PortfolioData = {
           'Bridging laboratory instrumentation and societal infrastructure through structured doctoral and undergraduate research clinics.',
       },
     ],
-    portraitImage: '/src/assets/images/professor_portrait_1797068791638.jpg',
+    portraitImage: '/src/assets/images/professor_portrait_1797068791638.webp',
     portraitCaption:
       'Fig. 01 — Office of the Principal, Central Academic Library (Sample Portrait).',
-    campusImage: '/src/assets/images/campus_architecture_1797068792758.jpg',
+    campusImage: '/src/assets/images/campus_architecture_1797068792758.webp',
     campusCaption:
       'Fig. 02 — Main Academic Quadrangle & Engineering Colonnade at Golden Hour.',
     sampleNotice:
@@ -260,7 +260,7 @@ export const portfolioData: PortfolioData = {
     missionTitle: 'Executive Mission & Academic Stewardship',
     missionBody:
       'Empower faculty autonomy through sustained research infrastructure, align curricula with rigorous first-principles inquiry and industry practice, and uphold uncompromising standards in accreditation, ethics, and student welfare.',
-    convocationImage: '/src/assets/images/leadership_convocation_1797068792159.jpg',
+    convocationImage: '/src/assets/images/leadership_convocation_1797068792159.webp',
     convocationCaption:
       'Fig. 03 — Annual Academic Senate & Institutional Governance Council Deliberation.',
     initiatives: [
@@ -463,7 +463,7 @@ export const portfolioData: PortfolioData = {
       areaSqFt: '4,500 sq. ft. Dedicated Instrumentation Space (Sample)',
       description:
         'The laboratory investigates deterministic scheduling, fault-tolerant edge orchestration, and energy-proportional computing architectures for mission-critical cyber-physical infrastructure. Equipped for both theoretical verification and hardware-in-the-loop prototyping.',
-      image: '/src/assets/images/research_laboratory_1797068793835.jpg',
+      image: '/src/assets/images/research_laboratory_1797068793835.webp',
       imageCaption:
         'Fig. 04 — Autonomous Systems Instrumentation Bench & Edge Telemetry Cluster.',
       focusAreas: [
@@ -790,10 +790,10 @@ export const portfolioData: PortfolioData = {
       'Engineering education transcends syntax and transient toolchains. Every lecture and laboratory seminar is designed to cultivate structural intuition: how memory hierarchies shape algorithmic performance, why distributed protocols fail under partial partitions, and how ethical judgment governs systems deployed in society.',
       'Across undergraduate lectures and doctoral mentorship clinics, students engage with primary research literature, construct hardware-grounded prototypes, and defend architectural trade-offs before peers—building habits of precision, intellectual honesty, and lifelong scholarly curiosity.',
     ],
-    mentorshipImage: '/src/assets/images/mentorship_seminar_1797068793575.jpg',
+    mentorshipImage: '/src/assets/images/mentorship_seminar_1797068793575.webp',
     mentorshipCaption:
       'Fig. 05 — Postgraduate Systems Design Colloquium & Circuit Verification Clinic.',
-    symposiumImage: '/src/assets/images/symposium_lecture_1797068793398.jpg',
+    symposiumImage: '/src/assets/images/symposium_lecture_1797068793398.webp',
     symposiumCaption:
       'Fig. 06 — Keynote Address at the International Engineering Symposium.',
     pedagogicalPillars: [
@@ -1025,7 +1025,7 @@ export const portfolioData: PortfolioData = {
         location: 'Main Symposium Auditorium',
         caption:
           'Delivering the plenary lecture on resilient engineering institutions and autonomous curriculum reform.',
-        image: '/src/assets/images/symposium_lecture_1797068793398.jpg',
+        image: '/src/assets/images/symposium_lecture_1797068793398.webp',
         aspect: 'wide',
       },
       {
@@ -1036,7 +1036,7 @@ export const portfolioData: PortfolioData = {
         location: 'Graduate Seminar Room 302',
         caption:
           'Weekly doctoral and postgraduate seminar reviewing distributed hardware schematics and consensus proofs.',
-        image: '/src/assets/images/mentorship_seminar_1797068793575.jpg',
+        image: '/src/assets/images/mentorship_seminar_1797068793575.webp',
         aspect: 'landscape',
       },
       {
@@ -1047,7 +1047,7 @@ export const portfolioData: PortfolioData = {
         location: 'Centre for Autonomous Systems, Block B',
         caption:
           'Researchers calibrating quadruped robotics hardware alongside real-time telemetry oscilloscopes.',
-        image: '/src/assets/images/research_laboratory_1797068793835.jpg',
+        image: '/src/assets/images/research_laboratory_1797068793835.webp',
         aspect: 'landscape',
       },
       {
@@ -1058,7 +1058,7 @@ export const portfolioData: PortfolioData = {
         location: 'Council Chamber, Heritage Wing',
         caption:
           'Statutory Senate deliberation approving autonomous honours tracks and research seed endowments.',
-        image: '/src/assets/images/leadership_convocation_1797068792159.jpg',
+        image: '/src/assets/images/leadership_convocation_1797068792159.webp',
         aspect: 'landscape',
       },
       {
@@ -1069,7 +1069,7 @@ export const portfolioData: PortfolioData = {
         location: 'Central Campus Courtyard',
         caption:
           'Evening illumination across the limestone colonnade and landscaped student commons.',
-        image: '/src/assets/images/campus_architecture_1797068792758.jpg',
+        image: '/src/assets/images/campus_architecture_1797068792758.webp',
         aspect: 'wide',
       },
       {
@@ -1080,7 +1080,7 @@ export const portfolioData: PortfolioData = {
         location: 'Central Library Reading Room',
         caption:
           'Official academic portrait captured inside the heritage engineering reference library.',
-        image: '/src/assets/images/professor_portrait_1797068791638.jpg',
+        image: '/src/assets/images/professor_portrait_1797068791638.webp',
         aspect: 'portrait',
       },
     ],

@@ -27,34 +27,42 @@ export function LaboratoryPage({ onNavigate }: LaboratoryPageProps) {
       />
 
       {/* FACILITY HERO & METADATA */}
-      <section className="py-16 lg:py-24 border-b border-[#D8D0C2]">
+      <section className="py-16 lg:py-24 border-b border-[#D8D0C2] dark:border-[#2C473F]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
           <Reveal className="lg:col-span-6 space-y-6 flex flex-col justify-between">
             <div className="space-y-4">
-              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8E5630]">
+              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8E5630] dark:text-[#BD8056]">
                 01. Facility Overview
               </p>
-              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#173F35] text-balance">
+              <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#173F35] dark:text-[#F5F0E6] text-balance">
                 {laboratory.name}
               </h2>
-              <p className="text-sm text-[#26332F]/80">{laboratory.subtitle}</p>
-              <p className="text-sm sm:text-base text-[#26332F]/90 leading-[1.78]">
+              <p className="text-sm text-[#26332F]/80 dark:text-[#E7E1D6]/80">
+                {laboratory.subtitle}
+              </p>
+              <p className="text-sm sm:text-base text-[#26332F]/90 dark:text-[#E7E1D6]/90 leading-[1.78]">
                 {laboratory.description}
               </p>
             </div>
 
-            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-[#D8D0C2] text-xs">
+            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-[#D8D0C2] dark:border-[#2C473F] text-xs">
               <div>
-                <dt className="text-[#26332F]/65">Timeline</dt>
-                <dd className="font-medium text-[#173F35] mt-0.5">{laboratory.established}</dd>
+                <dt className="text-[#26332F]/65 dark:text-[#E7E1D6]/65">Timeline</dt>
+                <dd className="font-medium text-[#173F35] dark:text-[#F5F0E6] mt-0.5">
+                  {laboratory.established}
+                </dd>
               </div>
               <div>
-                <dt className="text-[#26332F]/65">Campus Location</dt>
-                <dd className="font-medium text-[#173F35] mt-0.5">{laboratory.location}</dd>
+                <dt className="text-[#26332F]/65 dark:text-[#E7E1D6]/65">Campus Location</dt>
+                <dd className="font-medium text-[#173F35] dark:text-[#F5F0E6] mt-0.5">
+                  {laboratory.location}
+                </dd>
               </div>
               <div className="sm:col-span-2">
-                <dt className="text-[#26332F]/65">Footprint</dt>
-                <dd className="font-medium text-[#8E5630] mt-0.5">{laboratory.areaSqFt}</dd>
+                <dt className="text-[#26332F]/65 dark:text-[#E7E1D6]/65">Footprint</dt>
+                <dd className="font-medium text-[#8E5630] dark:text-[#BD8056] mt-0.5">
+                  {laboratory.areaSqFt}
+                </dd>
               </div>
             </dl>
           </Reveal>
@@ -72,13 +80,13 @@ export function LaboratoryPage({ onNavigate }: LaboratoryPageProps) {
       </section>
 
       {/* FOCUS DOMAINS */}
-      <section className="py-16 lg:py-20 border-b border-[#D8D0C2]">
+      <section className="py-16 lg:py-20 border-b border-[#D8D0C2] dark:border-[#2C473F]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <Reveal className="max-w-2xl">
-            <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8E5630]">
+            <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8E5630] dark:text-[#BD8056]">
               02. Experimental Domains
             </p>
-            <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#173F35]">
+            <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#173F35] dark:text-[#F5F0E6]">
               Research Tracks &amp; Validation Priorities
             </h2>
           </Reveal>
@@ -87,13 +95,17 @@ export function LaboratoryPage({ onNavigate }: LaboratoryPageProps) {
             {laboratory.focusAreas.map((area, idx) => (
               <StaggerItem
                 key={area.title}
-                className="p-6 bg-[#EDE6D8] border border-[#D8D0C2] space-y-2.5"
+                className="p-6 bg-[#EDE6D8] dark:bg-[#1A332C] border border-[#D8D0C2] dark:border-[#2C473F] space-y-2.5"
               >
-                <span className="font-mono text-xs text-[#8E5630] tabular-nums">
+                <span className="font-mono text-xs text-[#8E5630] dark:text-[#BD8056] tabular-nums">
                   Track 0{idx + 1}
                 </span>
-                <h3 className="font-serif text-xl font-semibold text-[#173F35]">{area.title}</h3>
-                <p className="text-sm text-[#26332F]/85 leading-relaxed">{area.description}</p>
+                <h3 className="font-serif text-xl font-semibold text-[#173F35] dark:text-[#F5F0E6]">
+                  {area.title}
+                </h3>
+                <p className="text-sm text-[#26332F]/85 dark:text-[#E7E1D6]/85 leading-relaxed">
+                  {area.description}
+                </p>
               </StaggerItem>
             ))}
           </StaggerContainer>
@@ -101,13 +113,13 @@ export function LaboratoryPage({ onNavigate }: LaboratoryPageProps) {
       </section>
 
       {/* INSTRUMENTATION SPECIFICATIONS */}
-      <section className="py-16 lg:py-24 border-b border-[#D8D0C2]">
+      <section className="py-16 lg:py-24 border-b border-[#D8D0C2] dark:border-[#2C473F]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <Reveal className="max-w-2xl">
-            <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8E5630]">
+            <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8E5630] dark:text-[#BD8056]">
               03. Instrumentation Ledger
             </p>
-            <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#173F35]">
+            <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#173F35] dark:text-[#F5F0E6]">
               Hardware Benches &amp; Compute Infrastructure
             </h2>
           </Reveal>
@@ -116,14 +128,18 @@ export function LaboratoryPage({ onNavigate }: LaboratoryPageProps) {
             {laboratory.equipmentHighlights.map((eq) => (
               <StaggerItem
                 key={eq.name}
-                className="p-6 sm:p-7 bg-[#F5F0E6] border border-[#D8D0C2] space-y-3"
+                className="p-6 sm:p-7 bg-[#F5F0E6] dark:bg-[#1A332C] border border-[#D8D0C2] dark:border-[#2C473F] space-y-3"
               >
-                <div className="flex items-center gap-2 text-xs text-[#8E5630]">
+                <div className="flex items-center gap-2 text-xs text-[#8E5630] dark:text-[#BD8056]">
                   <Cpu className="w-3.5 h-3.5" aria-hidden="true" />
                   <span className="font-mono">{eq.specification}</span>
                 </div>
-                <h3 className="font-serif text-2xl font-semibold text-[#173F35]">{eq.name}</h3>
-                <p className="text-sm text-[#26332F]/85 leading-relaxed">{eq.purpose}</p>
+                <h3 className="font-serif text-2xl font-semibold text-[#173F35] dark:text-[#F5F0E6]">
+                  {eq.name}
+                </h3>
+                <p className="text-sm text-[#26332F]/85 dark:text-[#E7E1D6]/85 leading-relaxed">
+                  {eq.purpose}
+                </p>
               </StaggerItem>
             ))}
           </StaggerContainer>
@@ -134,16 +150,19 @@ export function LaboratoryPage({ onNavigate }: LaboratoryPageProps) {
       <section className="py-16 lg:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <Reveal className="lg:col-span-7 space-y-4">
-            <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8E5630]">
+            <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8E5630] dark:text-[#BD8056]">
               04. Laboratory Governance
             </p>
-            <h2 className="font-serif text-3xl font-semibold text-[#173F35]">
+            <h2 className="font-serif text-3xl font-semibold text-[#173F35] dark:text-[#F5F0E6]">
               Open Science Checklists &amp; Colloquium Access
             </h2>
             <ul className="space-y-3 pt-2">
               {laboratory.labPolicies.map((pol, i) => (
-                <li key={i} className="flex items-start gap-3 text-sm text-[#26332F]/90">
-                  <span className="font-mono text-xs text-[#8E5630] pt-0.5 tabular-nums shrink-0">
+                <li
+                  key={i}
+                  className="flex items-start gap-3 text-sm text-[#26332F]/90 dark:text-[#E7E1D6]/90"
+                >
+                  <span className="font-mono text-xs text-[#8E5630] dark:text-[#BD8056] pt-0.5 tabular-nums shrink-0">
                     0{i + 1}
                   </span>
                   <span className="leading-relaxed">{pol}</span>
@@ -153,7 +172,7 @@ export function LaboratoryPage({ onNavigate }: LaboratoryPageProps) {
           </Reveal>
 
           <Reveal delay={0.1} className="lg:col-span-5">
-            <div className="p-6 sm:p-8 bg-[#173F35] text-[#F5F0E6] space-y-4">
+            <div className="p-6 sm:p-8 bg-[#173F35] dark:bg-[#0D1E19] border border-transparent dark:border-[#2C473F] text-[#F5F0E6] space-y-4">
               <h3 className="font-serif text-2xl font-semibold text-[#F5F0E6]">
                 Visiting Researchers &amp; Doctoral Inquiries
               </h3>
@@ -164,7 +183,7 @@ export function LaboratoryPage({ onNavigate }: LaboratoryPageProps) {
               <button
                 type="button"
                 onClick={() => onNavigate('contact')}
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#BD8056] text-[#173F35] text-xs font-semibold hover:bg-[#F5F0E6] transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#BD8056] text-[#132520] text-xs font-semibold hover:bg-[#F5F0E6] transition-colors"
               >
                 <span>Request Lab Collaboration</span>
                 <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

@@ -95,24 +95,24 @@ export function PublicationArchiveSection({
     <div className="space-y-8">
       <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8E5630]">
+          <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8E5630] dark:text-[#BD8056]">
             {kicker}
           </p>
-          <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#173F35]">
+          <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#173F35] dark:text-[#F5F0E6]">
             {heading}
           </h2>
         </div>
-        <p className="text-xs font-mono text-[#26332F]/75 tabular-nums">
+        <p className="text-xs font-mono text-[#26332F]/75 dark:text-[#E7E1D6]/75 tabular-nums">
           Showing {filteredPublications.length} of {publications.length} sample records
         </p>
       </Reveal>
 
       {/* Search & Filter Controls Bar */}
-      <div className="p-4 sm:p-5 bg-[#EDE6D8] border border-[#D8D0C2] space-y-4">
+      <div className="p-4 sm:p-5 bg-[#EDE6D8] dark:bg-[#1A332C] border border-[#D8D0C2] dark:border-[#2C473F] space-y-4">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
           <div className="lg:col-span-5 relative">
             <Search
-              className="w-4 h-4 text-[#26332F]/55 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+              className="w-4 h-4 text-[#26332F]/55 dark:text-[#E7E1D6]/55 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
               aria-hidden="true"
             />
             <input
@@ -121,14 +121,14 @@ export function PublicationArchiveSection({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search title, co-author, venue, keyword, or DOI..."
               aria-label="Search publications"
-              className="w-full pl-10 pr-4 py-2.5 bg-[#F5F0E6] border border-[#D8D0C2] text-sm text-[#173F35] placeholder:text-[#26332F]/50 focus:outline-none focus:border-[#173F35]"
+              className="w-full pl-10 pr-4 py-2.5 bg-[#F5F0E6] dark:bg-[#12221D] border border-[#D8D0C2] dark:border-[#2C473F] text-sm text-[#173F35] dark:text-[#F5F0E6] placeholder:text-[#26332F]/50 dark:placeholder:text-[#E7E1D6]/45 focus:outline-none focus:border-[#173F35] dark:focus:border-[#BD8056]"
             />
           </div>
 
           <div className="lg:col-span-2 flex items-center gap-2">
             <label
               htmlFor="pub-year-filter"
-              className="text-xs font-medium text-[#26332F]/75 whitespace-nowrap"
+              className="text-xs font-medium text-[#26332F]/75 dark:text-[#E7E1D6]/75 whitespace-nowrap"
             >
               Year:
             </label>
@@ -136,7 +136,7 @@ export function PublicationArchiveSection({
               id="pub-year-filter"
               value={selectedYear}
               onChange={(e) => setSelectedYear(e.target.value)}
-              className="w-full px-3 py-2.5 bg-[#F5F0E6] border border-[#D8D0C2] text-sm text-[#173F35] focus:outline-none focus:border-[#173F35]"
+              className="w-full px-3 py-2.5 bg-[#F5F0E6] dark:bg-[#12221D] border border-[#D8D0C2] dark:border-[#2C473F] text-sm text-[#173F35] dark:text-[#F5F0E6] focus:outline-none focus:border-[#173F35] dark:focus:border-[#BD8056]"
             >
               <option value="All">All Years</option>
               {availableYears.map((yr) => (
@@ -151,7 +151,7 @@ export function PublicationArchiveSection({
             <div className="lg:col-span-3 flex items-center gap-2">
               <label
                 htmlFor="pub-sort-select"
-                className="text-xs font-medium text-[#26332F]/75 whitespace-nowrap"
+                className="text-xs font-medium text-[#26332F]/75 dark:text-[#E7E1D6]/75 whitespace-nowrap"
               >
                 Order:
               </label>
@@ -159,7 +159,7 @@ export function PublicationArchiveSection({
                 id="pub-sort-select"
                 value={sortMode}
                 onChange={(e) => setSortMode(e.target.value as SortMode)}
-                className="w-full px-3 py-2.5 bg-[#F5F0E6] border border-[#D8D0C2] text-sm text-[#173F35] focus:outline-none focus:border-[#173F35]"
+                className="w-full px-3 py-2.5 bg-[#F5F0E6] dark:bg-[#12221D] border border-[#D8D0C2] dark:border-[#2C473F] text-sm text-[#173F35] dark:text-[#F5F0E6] focus:outline-none focus:border-[#173F35] dark:focus:border-[#BD8056]"
               >
                 <option value="newest">Newest First</option>
                 <option value="cited">Most Cited</option>
@@ -177,7 +177,7 @@ export function PublicationArchiveSection({
                 selectedYear === 'All' &&
                 sortMode === 'newest'
               }
-              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-medium border border-[#D8D0C2] bg-[#F5F0E6] text-[#173F35] hover:border-[#173F35] disabled:opacity-45 disabled:pointer-events-none transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-medium border border-[#D8D0C2] dark:border-[#2C473F] bg-[#F5F0E6] dark:bg-[#12221D] text-[#173F35] dark:text-[#F5F0E6] hover:border-[#173F35] dark:hover:border-[#BD8056] disabled:opacity-45 disabled:pointer-events-none transition-colors whitespace-nowrap"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Reset</span>
@@ -186,7 +186,7 @@ export function PublicationArchiveSection({
         </div>
 
         <div
-          className="flex flex-wrap gap-1.5 pt-2 border-t border-[#D8D0C2]"
+          className="flex flex-wrap gap-1.5 pt-2 border-t border-[#D8D0C2] dark:border-[#2C473F]"
           role="tablist"
           aria-label="Filter publications by type"
         >
@@ -201,8 +201,8 @@ export function PublicationArchiveSection({
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`px-3.5 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                   active
-                    ? 'bg-[#173F35] text-[#F5F0E6]'
-                    : 'bg-[#F5F0E6] text-[#26332F]/80 border border-[#D8D0C2] hover:border-[#BD8056]'
+                    ? 'bg-[#173F35] dark:bg-[#BD8056] text-[#F5F0E6] dark:text-[#132520]'
+                    : 'bg-[#F5F0E6] dark:bg-[#142722] text-[#26332F]/80 dark:text-[#E7E1D6]/85 border border-[#D8D0C2] dark:border-[#2C473F] hover:border-[#BD8056]'
                 }`}
               >
                 {cat.label}
@@ -214,56 +214,62 @@ export function PublicationArchiveSection({
 
       {/* Publication List or Empty State */}
       {filteredPublications.length === 0 ? (
-        <div className="p-12 border border-[#D8D0C2] bg-[#EDE6D8]/40 text-center space-y-4">
-          <p className="font-serif text-2xl text-[#173F35]">No matching archival records found</p>
-          <p className="text-sm text-[#26332F]/75">
+        <div className="p-12 border border-[#D8D0C2] dark:border-[#2C473F] bg-[#EDE6D8]/40 dark:bg-[#1A332C]/60 text-center space-y-4">
+          <p className="font-serif text-2xl text-[#173F35] dark:text-[#F5F0E6]">
+            No matching archival records found
+          </p>
+          <p className="text-sm text-[#26332F]/75 dark:text-[#E7E1D6]/75">
             Adjust your search keywords, publication type, or year selection.
           </p>
           <button
             type="button"
             onClick={resetFilters}
-            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#173F35] text-[#F5F0E6] text-xs font-medium"
+            className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#173F35] dark:bg-[#BD8056] text-[#F5F0E6] dark:text-[#132520] text-xs font-medium"
           >
             <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Show All Publications</span>
           </button>
         </div>
       ) : (
-        <div className="divide-y divide-[#D8D0C2] border-y border-[#D8D0C2]">
+        <div className="divide-y divide-[#D8D0C2] dark:divide-[#2C473F] border-y border-[#D8D0C2] dark:border-[#2C473F]">
           {filteredPublications.map((pub) => {
             const isExpanded = expandedAbstractId === pub.id;
             const isCopied = copiedBibtexId === pub.id;
             return (
               <article key={pub.id} className="py-7 space-y-3">
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#8E5630]">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#8E5630] dark:text-[#BD8056]">
                   <span className="font-medium">{pub.category}</span>
                   <span aria-hidden="true">·</span>
                   <span className="font-mono tabular-nums">{pub.year}</span>
                   {pub.volumeIssue && (
                     <>
                       <span aria-hidden="true">·</span>
-                      <span className="text-[#26332F]/75">{pub.volumeIssue}</span>
+                      <span className="text-[#26332F]/75 dark:text-[#E7E1D6]/75">
+                        {pub.volumeIssue}
+                      </span>
                     </>
                   )}
                   <span aria-hidden="true">·</span>
-                  <span className="font-mono text-[#26332F]/75 tabular-nums">
+                  <span className="font-mono text-[#26332F]/75 dark:text-[#E7E1D6]/75 tabular-nums">
                     {pub.citationsCount} Citations
                   </span>
                 </div>
 
-                <h3 className="font-serif text-2xl font-semibold text-[#173F35] leading-snug">
+                <h3 className="font-serif text-2xl font-semibold text-[#173F35] dark:text-[#F5F0E6] leading-snug">
                   {pub.title}
                 </h3>
 
-                <p className="text-sm text-[#26332F]/85">
-                  <span className="font-medium text-[#173F35]">{pub.authors}</span>
+                <p className="text-sm text-[#26332F]/85 dark:text-[#E7E1D6]/85">
+                  <span className="font-medium text-[#173F35] dark:text-[#F5F0E6]">
+                    {pub.authors}
+                  </span>
                   <span className="mx-2 text-[#BD8056]" aria-hidden="true">
                     —
                   </span>
                   <span className="italic">{pub.venue}</span>
                 </p>
 
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#26332F]/70">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#26332F]/70 dark:text-[#E7E1D6]/70">
                   <span className="font-mono">DOI: {pub.doi}</span>
                   <span aria-hidden="true">·</span>
                   <span>Keywords: {pub.keywords.join(' / ')}</span>
@@ -276,7 +282,7 @@ export function PublicationArchiveSection({
                       setExpandedAbstractId((prev) => (prev === pub.id ? null : pub.id))
                     }
                     aria-expanded={isExpanded}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[#D8D0C2] bg-[#F5F0E6] text-[#173F35] hover:border-[#173F35] transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[#D8D0C2] dark:border-[#2C473F] bg-[#F5F0E6] dark:bg-[#1A332C] text-[#173F35] dark:text-[#F5F0E6] hover:border-[#173F35] dark:hover:border-[#BD8056] transition-colors whitespace-nowrap"
                   >
                     <span>{isExpanded ? 'Hide Abstract' : 'Read Abstract'}</span>
                     <ChevronDown
@@ -290,11 +296,14 @@ export function PublicationArchiveSection({
                   <button
                     type="button"
                     onClick={() => handleCopyBibtex(pub.id)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[#D8D0C2] bg-[#F5F0E6] text-[#173F35] hover:border-[#BD8056] transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[#D8D0C2] dark:border-[#2C473F] bg-[#F5F0E6] dark:bg-[#1A332C] text-[#173F35] dark:text-[#F5F0E6] hover:border-[#BD8056] transition-colors whitespace-nowrap"
                   >
                     {isCopied ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-[#8E5630]" aria-hidden="true" />
+                        <Check
+                          className="w-3.5 h-3.5 text-[#8E5630] dark:text-[#BD8056]"
+                          aria-hidden="true"
+                        />
                         <span>BibTeX Copied</span>
                       </>
                     ) : (
@@ -308,7 +317,7 @@ export function PublicationArchiveSection({
                   <button
                     type="button"
                     onClick={() => downloadPublicationBrief(pub)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[#D8D0C2] bg-[#F5F0E6] text-[#173F35] hover:border-[#BD8056] transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[#D8D0C2] dark:border-[#2C473F] bg-[#F5F0E6] dark:bg-[#1A332C] text-[#173F35] dark:text-[#F5F0E6] hover:border-[#BD8056] transition-colors whitespace-nowrap"
                   >
                     <Download className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Download Brief</span>
@@ -318,7 +327,7 @@ export function PublicationArchiveSection({
                     href={pub.externalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#8E5630] hover:text-[#173F35] transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#8E5630] dark:text-[#BD8056] hover:text-[#173F35] dark:hover:text-[#F5F0E6] transition-colors whitespace-nowrap"
                   >
                     <span>External Record</span>
                     <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -332,9 +341,9 @@ export function PublicationArchiveSection({
                       animate={{ opacity: 1, y: 0 }}
                       exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -6 }}
                       transition={{ duration: 0.2 }}
-                      className="mt-3 p-4 sm:p-5 bg-[#EDE6D8] border border-[#D8D0C2] text-sm text-[#26332F]/90 leading-relaxed"
+                      className="mt-3 p-4 sm:p-5 bg-[#EDE6D8] dark:bg-[#1A332C] border border-[#D8D0C2] dark:border-[#2C473F] text-sm text-[#26332F]/90 dark:text-[#E7E1D6]/90 leading-relaxed"
                     >
-                      <p className="text-xs font-medium uppercase tracking-wider text-[#8E5630] mb-1.5">
+                      <p className="text-xs font-medium uppercase tracking-wider text-[#8E5630] dark:text-[#BD8056] mb-1.5">
                         Abstract
                       </p>
                       <p>{pub.abstract}</p>

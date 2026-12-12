@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ChevronDown, FileText, Menu, X } from 'lucide-react';
+import { ChevronDown, FileText, Menu, Moon, Sun, X } from 'lucide-react';
 import { PageRoute } from '../types/portfolio';
 import { portfolioData } from '../data/portfolioData';
 import { getGroupForRoute, NAV_GROUPS } from '../config/navigation';
@@ -9,6 +9,8 @@ interface NavbarProps {
   activePage: PageRoute;
   onNavigate: (page: PageRoute) => void;
   onOpenCV: () => void;
+  theme: 'light' | 'dark';
+  onToggleTheme: () => void;
 }
 
 export function AcademicMonogram({ className = 'w-8 h-8' }: { className?: string }) {
@@ -36,7 +38,13 @@ export function AcademicMonogram({ className = 'w-8 h-8' }: { className?: string
   );
 }
 
-export function Navbar({ activePage, onNavigate, onOpenCV }: NavbarProps) {
+export function Navbar({
+  activePage,
+  onNavigate,
+  onOpenCV,
+  theme,
+  onToggleTheme,
+}: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdownId, setOpenDropdownId] = useState<string | null>(null);
@@ -48,6 +56,7 @@ export function Navbar({ activePage, onNavigate, onOpenCV }: NavbarProps) {
   const prefersReduced = useReducedMotion();
 
   const activeGroupId = getGroupForRoute(activePage);
+  const isDark = theme === 'dark';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 18);
@@ -105,26 +114,26 @@ export function Navbar({ activePage, onNavigate, onOpenCV }: NavbarProps) {
       ref={navRef}
       className={`sticky top-0 z-40 transition-colors duration-200 border-b ${
         scrolled
-          ? 'bg-[#F5F0E6]/95 backdrop-blur-md border-[#D8D0C2] shadow-[0_1px_12px_rgba(23,63,53,0.06)]'
-          : 'bg-[#F5F0E6]/90 backdrop-blur-sm border-[#D8D0C2]/70'
+          ? 'bg-[#F5F0E6]/95 dark:bg-[#132520]/95 backdrop-blur-md border-[#D8D0C2] dark:border-[#2C473F] shadow-[0_1px_12px_rgba(23,63,53,0.06)] dark:shadow-[0_2px_16px_rgba(0,0,0,0.35)]'
+          : 'bg-[#F5F0E6]/90 dark:bg-[#132520]/92 backdrop-blur-sm border-[#D8D0C2]/70 dark:border-[#2C473F]/80'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
         {/* Zone 1: Single-line Brand Wordmark & Academic Monogram */}
         <button
           type="button"
           onClick={() => handleSelect('home')}
-          className="flex items-center gap-3 text-left text-[#173F35] hover:opacity-85 transition-opacity whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#173F35]"
+          className="flex items-center gap-3 text-left text-[#173F35] dark:text-[#F5F0E6] hover:opacity-85 transition-opacity whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#173F35] dark:focus-visible:outline-[#BD8056]"
           aria-label="Return to Home"
         >
-          <AcademicMonogram className="w-8 h-8 text-[#173F35] shrink-0" />
-          <span className="font-serif text-xl sm:text-[1.35rem] font-semibold tracking-tight text-[#173F35] whitespace-nowrap shrink-0">
+          <AcademicMonogram className="w-8 h-8 text-[#173F35] dark:text-[#F5F0E6] shrink-0" />
+          <span className="font-serif text-xl sm:text-[1.35rem] font-semibold tracking-tight text-[#173F35] dark:text-[#F5F0E6] whitespace-nowrap shrink-0">
             {portfolioData.profile.shortName}
           </span>
         </button>
 
         {/* Zone 2: 5 Grouped Navigation Links with Editorial Dropdowns */}
-        <nav className="hidden lg:flex items-center gap-7" aria-label="Primary Navigation">
+        <nav className="hidden lg:flex items-center gap-6" aria-label="Primary Navigation">
           {NAV_GROUPS.map((group) => {
             const isGroupActive = activeGroupId === group.id;
             const hasSubItems = group.items.length > 1;
@@ -142,10 +151,10 @@ export function Navbar({ activePage, onNavigate, onOpenCV }: NavbarProps) {
                     type="button"
                     onClick={() => handleSelect(group.primaryRoute)}
                     aria-current={activePage === group.primaryRoute ? 'page' : undefined}
-                    className={`relative py-2 text-xs font-medium tracking-[0.13em] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#173F35] ${
+                    className={`relative py-2 text-xs font-medium tracking-[0.13em] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#173F35] dark:focus-visible:outline-[#BD8056] ${
                       isGroupActive
-                        ? 'text-[#173F35]'
-                        : 'text-[#26332F]/70 hover:text-[#173F35]'
+                        ? 'text-[#173F35] dark:text-[#F5F0E6]'
+                        : 'text-[#26332F]/70 dark:text-[#F5F0E6]/70 hover:text-[#173F35] dark:hover:text-[#F5F0E6]'
                     }`}
                   >
                     {group.label}
@@ -164,11 +173,11 @@ export function Navbar({ activePage, onNavigate, onOpenCV }: NavbarProps) {
                       onClick={() => setOpenDropdownId(isMenuOpen ? null : group.id)}
                       aria-expanded={isMenuOpen}
                       aria-label={`Toggle ${group.label} submenu`}
-                      className="p-1 text-[#26332F]/60 hover:text-[#173F35] transition-colors"
+                      className="p-1 text-[#26332F]/60 dark:text-[#F5F0E6]/60 hover:text-[#173F35] dark:hover:text-[#F5F0E6] transition-colors"
                     >
                       <ChevronDown
                         className={`w-3.5 h-3.5 transition-transform duration-150 ${
-                          isMenuOpen ? 'rotate-180 text-[#8E5630]' : ''
+                          isMenuOpen ? 'rotate-180 text-[#8E5630] dark:text-[#BD8056]' : ''
                         }`}
                         aria-hidden="true"
                       />
@@ -186,7 +195,7 @@ export function Navbar({ activePage, onNavigate, onOpenCV }: NavbarProps) {
                       transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
                       onMouseEnter={() => openMenu(group.id)}
                       onMouseLeave={scheduleCloseMenu}
-                      className="absolute left-0 top-full mt-2 w-80 bg-[#F5F0E6] border border-[#D8D0C2] shadow-xl py-2 z-50"
+                      className="absolute left-0 top-full mt-2 w-80 bg-[#F5F0E6] dark:bg-[#172D27] border border-[#D8D0C2] dark:border-[#2E4B42] shadow-xl py-2 z-50"
                       role="menu"
                     >
                       {group.items.map((sub) => {
@@ -197,23 +206,23 @@ export function Navbar({ activePage, onNavigate, onOpenCV }: NavbarProps) {
                             type="button"
                             role="menuitem"
                             onClick={() => handleSelect(sub.id)}
-                            className={`w-full text-left px-4 py-2.5 transition-colors border-b border-[#D8D0C2]/40 last:border-none ${
+                            className={`w-full text-left px-4 py-2.5 transition-colors border-b border-[#D8D0C2]/40 dark:border-[#2E4B42]/60 last:border-none ${
                               subActive
-                                ? 'bg-[#EDE6D8] text-[#173F35]'
-                                : 'hover:bg-[#EDE6D8]/70 text-[#26332F]'
+                                ? 'bg-[#EDE6D8] dark:bg-[#203D35] text-[#173F35] dark:text-[#F5F0E6]'
+                                : 'hover:bg-[#EDE6D8]/70 dark:hover:bg-[#203D35]/70 text-[#26332F] dark:text-[#F5F0E6]'
                             }`}
                           >
                             <div className="flex items-center justify-between gap-2">
-                              <span className="text-xs font-semibold text-[#173F35]">
+                              <span className="text-xs font-semibold text-[#173F35] dark:text-[#F5F0E6]">
                                 {sub.label}
                               </span>
                               {subActive && (
-                                <span className="text-[11px] font-serif italic text-[#8E5630]">
+                                <span className="text-[11px] font-serif italic text-[#8E5630] dark:text-[#BD8056]">
                                   Active
                                 </span>
                               )}
                             </div>
-                            <p className="mt-0.5 text-[11px] text-[#26332F]/70 leading-snug">
+                            <p className="mt-0.5 text-[11px] text-[#26332F]/70 dark:text-[#E7E1D6]/75 leading-snug">
                               {sub.description}
                             </p>
                           </button>
@@ -227,21 +236,41 @@ export function Navbar({ activePage, onNavigate, onOpenCV }: NavbarProps) {
           })}
         </nav>
 
-        {/* Zone 3: Single Primary Action + Mobile/Tablet Trigger */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Zone 3: Theme Toggle, Primary Action & Mobile Trigger */}
+        <div className="flex items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            title={isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            className="inline-flex items-center gap-1.5 h-9 px-2.5 sm:px-3 border border-[#D8D0C2] dark:border-[#2E4B42] bg-[#EDE6D8]/70 dark:bg-[#1B332D] text-[#173F35] dark:text-[#F5F0E6] hover:border-[#BD8056] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#173F35] dark:focus-visible:outline-[#BD8056]"
+          >
+            {isDark ? (
+              <>
+                <Sun className="w-3.5 h-3.5 text-[#BD8056]" aria-hidden="true" />
+                <span className="hidden sm:inline text-xs font-medium">Light</span>
+              </>
+            ) : (
+              <>
+                <Moon className="w-3.5 h-3.5 text-[#8E5630]" aria-hidden="true" />
+                <span className="hidden sm:inline text-xs font-medium">Dark</span>
+              </>
+            )}
+          </button>
+
           <button
             type="button"
             onClick={onOpenCV}
-            className="hidden lg:inline-flex items-center gap-2 px-4 py-2 text-xs font-medium tracking-wide bg-[#173F35] text-[#F5F0E6] border border-[#173F35] hover:bg-[#26332F] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#173F35]"
+            className="hidden lg:inline-flex items-center gap-2 h-9 px-4 text-xs font-medium tracking-wide bg-[#173F35] dark:bg-[#BD8056] text-[#F5F0E6] dark:text-[#132520] border border-[#173F35] dark:border-[#BD8056] hover:bg-[#26332F] dark:hover:bg-[#D1956B] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#173F35] dark:focus-visible:outline-[#BD8056]"
           >
-            <FileText className="w-3.5 h-3.5 text-[#BD8056]" aria-hidden="true" />
+            <FileText className="w-3.5 h-3.5 text-[#BD8056] dark:text-[#132520]" aria-hidden="true" />
             <span>Curriculum Vitae</span>
           </button>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden inline-flex items-center justify-center w-11 h-11 text-[#173F35] border border-[#D8D0C2] bg-[#F5F0E6] hover:bg-[#EDE6D8] transition-colors focus-visible:outline-2 focus-visible:outline-[#173F35]"
+            className="lg:hidden inline-flex items-center justify-center w-10 h-10 text-[#173F35] dark:text-[#F5F0E6] border border-[#D8D0C2] dark:border-[#2E4B42] bg-[#F5F0E6] dark:bg-[#1B332D] hover:bg-[#EDE6D8] dark:hover:bg-[#213D35] transition-colors focus-visible:outline-2 focus-visible:outline-[#173F35] dark:focus-visible:outline-[#BD8056]"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
           >
@@ -258,7 +287,7 @@ export function Navbar({ activePage, onNavigate, onOpenCV }: NavbarProps) {
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:hidden border-t border-[#D8D0C2] bg-[#F5F0E6] px-4 py-4 shadow-xl max-h-[82vh] overflow-y-auto"
+            className="lg:hidden border-t border-[#D8D0C2] dark:border-[#2C473F] bg-[#F5F0E6] dark:bg-[#162C26] px-4 py-4 shadow-xl max-h-[82vh] overflow-y-auto"
           >
             <nav className="space-y-2" aria-label="Mobile Navigation">
               {NAV_GROUPS.map((group) => {
@@ -272,13 +301,15 @@ export function Navbar({ activePage, onNavigate, onOpenCV }: NavbarProps) {
                       key={group.id}
                       type="button"
                       onClick={() => handleSelect(group.primaryRoute)}
-                      className={`w-full min-h-[44px] px-3 py-2.5 text-left text-xs font-medium tracking-[0.13em] flex items-center justify-between border-b border-[#D8D0C2]/60 ${
-                        isGroupActive ? 'bg-[#EDE6D8] text-[#173F35]' : 'text-[#26332F]'
+                      className={`w-full min-h-[44px] px-3 py-2.5 text-left text-xs font-medium tracking-[0.13em] flex items-center justify-between border-b border-[#D8D0C2]/60 dark:border-[#2C473F]/60 ${
+                        isGroupActive
+                          ? 'bg-[#EDE6D8] dark:bg-[#203D35] text-[#173F35] dark:text-[#F5F0E6]'
+                          : 'text-[#26332F] dark:text-[#E7E1D6]'
                       }`}
                     >
                       <span>{group.label}</span>
                       {isGroupActive && (
-                        <span className="text-[11px] font-serif italic text-[#8E5630]">
+                        <span className="text-[11px] font-serif italic text-[#8E5630] dark:text-[#BD8056]">
                           Current
                         </span>
                       )}
@@ -287,7 +318,10 @@ export function Navbar({ activePage, onNavigate, onOpenCV }: NavbarProps) {
                 }
 
                 return (
-                  <div key={group.id} className="border-b border-[#D8D0C2]/60 pb-1">
+                  <div
+                    key={group.id}
+                    className="border-b border-[#D8D0C2]/60 dark:border-[#2C473F]/60 pb-1"
+                  >
                     <button
                       type="button"
                       onClick={() =>
@@ -295,13 +329,15 @@ export function Navbar({ activePage, onNavigate, onOpenCV }: NavbarProps) {
                       }
                       aria-expanded={isExpanded}
                       className={`w-full min-h-[44px] px-3 py-2.5 text-left text-xs font-medium tracking-[0.13em] flex items-center justify-between ${
-                        isGroupActive ? 'text-[#173F35] font-semibold' : 'text-[#26332F]/85'
+                        isGroupActive
+                          ? 'text-[#173F35] dark:text-[#F5F0E6] font-semibold'
+                          : 'text-[#26332F]/85 dark:text-[#E7E1D6]/85'
                       }`}
                     >
                       <span>{group.label}</span>
                       <ChevronDown
                         className={`w-4 h-4 transition-transform ${
-                          isExpanded ? 'rotate-180 text-[#8E5630]' : ''
+                          isExpanded ? 'rotate-180 text-[#8E5630] dark:text-[#BD8056]' : ''
                         }`}
                         aria-hidden="true"
                       />
@@ -318,13 +354,13 @@ export function Navbar({ activePage, onNavigate, onOpenCV }: NavbarProps) {
                               onClick={() => handleSelect(sub.id)}
                               className={`w-full min-h-[40px] px-3 py-2 text-left text-xs transition-colors flex items-center justify-between ${
                                 subActive
-                                  ? 'bg-[#EDE6D8] text-[#173F35] font-semibold'
-                                  : 'text-[#26332F]/80 hover:bg-[#EDE6D8]/50'
+                                  ? 'bg-[#EDE6D8] dark:bg-[#203D35] text-[#173F35] dark:text-[#F5F0E6] font-semibold'
+                                  : 'text-[#26332F]/80 dark:text-[#E7E1D6]/80 hover:bg-[#EDE6D8]/50 dark:hover:bg-[#203D35]/50'
                               }`}
                             >
                               <span>{sub.label}</span>
                               {subActive && (
-                                <span className="text-[11px] font-serif italic text-[#8E5630]">
+                                <span className="text-[11px] font-serif italic text-[#8E5630] dark:text-[#BD8056]">
                                   Active
                                 </span>
                               )}
@@ -343,9 +379,9 @@ export function Navbar({ activePage, onNavigate, onOpenCV }: NavbarProps) {
                   setMobileOpen(false);
                   onOpenCV();
                 }}
-                className="mt-3 w-full min-h-[44px] px-4 py-2.5 bg-[#173F35] text-[#F5F0E6] text-xs font-medium tracking-wide inline-flex items-center justify-center gap-2"
+                className="mt-3 w-full min-h-[44px] px-4 py-2.5 bg-[#173F35] dark:bg-[#BD8056] text-[#F5F0E6] dark:text-[#132520] text-xs font-medium tracking-wide inline-flex items-center justify-center gap-2"
               >
-                <FileText className="w-4 h-4 text-[#BD8056]" aria-hidden="true" />
+                <FileText className="w-4 h-4 text-[#BD8056] dark:text-[#132520]" aria-hidden="true" />
                 <span>Curriculum Vitae</span>
               </button>
             </nav>

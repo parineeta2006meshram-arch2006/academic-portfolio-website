@@ -121,7 +121,7 @@ export function AcademicCommandCentre({
   return (
     <section
       id="academic-command-centre"
-      className="relative py-16 lg:py-24 bg-[#173F35] text-[#F5F0E6] border-b border-[#26332F] overflow-hidden"
+      className="relative py-16 lg:py-24 bg-[#173F35] dark:bg-[#0D1E19] text-[#F5F0E6] border-b border-[#26332F] dark:border-[#2C473F] overflow-hidden"
     >
       {/* Subtle Architectural Blueprint Grid & Geometric Connectors */}
       <svg
@@ -188,7 +188,7 @@ export function AcademicCommandCentre({
           </div>
 
           <div
-            className="flex flex-wrap gap-1.5 p-1 bg-[#26332F] border border-[#F5F0E6]/15 shrink-0"
+            className="flex flex-wrap gap-1.5 p-1 bg-[#26332F] dark:bg-[#152B25] border border-[#F5F0E6]/15 shrink-0"
             role="tablist"
             aria-label="Filter command centre panels"
           >
@@ -229,7 +229,7 @@ export function AcademicCommandCentre({
             onMouseLeave={() => setHoveredPanel(null)}
             whileHover={prefersReduced ? undefined : { y: -3 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className={`lg:col-span-4 p-6 bg-[#1E3B33] border transition-all duration-200 flex flex-col justify-between space-y-5 ${
+            className={`lg:col-span-4 p-6 bg-[#1E3B33] dark:bg-[#142923] border transition-all duration-200 flex flex-col justify-between space-y-5 ${
               hoveredPanel === 'p1'
                 ? 'border-[#BD8056] shadow-[0_12px_32px_rgba(0,0,0,0.28)]'
                 : 'border-[#F5F0E6]/18'
@@ -255,6 +255,8 @@ export function AcademicCommandCentre({
                 <img
                   src={portfolioData.profile.portraitImage}
                   alt={portfolioData.profile.shortName}
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-16 h-20 object-cover object-top border border-[#BD8056]/50 shrink-0"
                 />
@@ -272,7 +274,7 @@ export function AcademicCommandCentre({
               </div>
 
               {/* Interactive 4-Quadrant Strategic Vision Matrix */}
-              <div className="p-3.5 bg-[#173F35] border border-[#F5F0E6]/12 space-y-2.5">
+              <div className="p-3.5 bg-[#173F35] dark:bg-[#0F201B] border border-[#F5F0E6]/12 space-y-2.5">
                 <div className="flex items-center justify-between text-[11px] text-[#F5F0E6]/70">
                   <span>Strategic Vision Wheel</span>
                   <span className="text-[#BD8056] font-medium">{activeQuadrant.label}</span>
@@ -327,7 +329,7 @@ export function AcademicCommandCentre({
             onMouseLeave={() => setHoveredPanel(null)}
             whileHover={prefersReduced ? undefined : { y: -3 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className={`lg:col-span-4 p-6 bg-[#1E3B33] border transition-all duration-200 flex flex-col justify-between space-y-5 ${
+            className={`lg:col-span-4 p-6 bg-[#1E3B33] dark:bg-[#142923] border transition-all duration-200 flex flex-col justify-between space-y-5 ${
               hoveredPanel === 'p2'
                 ? 'border-[#BD8056] shadow-[0_12px_32px_rgba(0,0,0,0.28)]'
                 : 'border-[#F5F0E6]/18'
@@ -350,19 +352,19 @@ export function AcademicCommandCentre({
               </div>
 
               <div className="grid grid-cols-3 gap-3 text-center">
-                <div className="p-2.5 bg-[#173F35] border border-[#F5F0E6]/12">
+                <div className="p-2.5 bg-[#173F35] dark:bg-[#0F201B] border border-[#F5F0E6]/12">
                   <div className="font-serif text-2xl font-semibold text-[#F5F0E6] tabular-nums">
                     54
                   </div>
                   <div className="text-[11px] text-[#BD8056]">h-index</div>
                 </div>
-                <div className="p-2.5 bg-[#173F35] border border-[#F5F0E6]/12">
+                <div className="p-2.5 bg-[#173F35] dark:bg-[#0F201B] border border-[#F5F0E6]/12">
                   <div className="font-serif text-2xl font-semibold text-[#F5F0E6] tabular-nums">
                     9,420
                   </div>
                   <div className="text-[11px] text-[#BD8056]">Citations</div>
                 </div>
-                <div className="p-2.5 bg-[#173F35] border border-[#F5F0E6]/12">
+                <div className="p-2.5 bg-[#173F35] dark:bg-[#0F201B] border border-[#F5F0E6]/12">
                   <div className="font-serif text-2xl font-semibold text-[#F5F0E6] tabular-nums">
                     142
                   </div>
@@ -371,7 +373,7 @@ export function AcademicCommandCentre({
               </div>
 
               {/* Interactive SVG Citation Trajectory */}
-              <div className="p-3.5 bg-[#173F35] border border-[#F5F0E6]/12 space-y-2">
+              <div className="p-3.5 bg-[#173F35] dark:bg-[#0F201B] border border-[#F5F0E6]/12 space-y-2">
                 <div className="flex items-center justify-between text-[11px]">
                   <span className="text-[#F5F0E6]/70">Citation Trajectory (Sample)</span>
                   <span className="font-mono text-[#BD8056] tabular-nums">
@@ -457,7 +459,7 @@ export function AcademicCommandCentre({
             onMouseLeave={() => setHoveredPanel(null)}
             whileHover={prefersReduced ? undefined : { y: -3 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className={`lg:col-span-4 p-6 bg-[#1E3B33] border transition-all duration-200 flex flex-col justify-between space-y-5 ${
+            className={`lg:col-span-4 p-6 bg-[#1E3B33] dark:bg-[#142923] border transition-all duration-200 flex flex-col justify-between space-y-5 ${
               hoveredPanel === 'p3'
                 ? 'border-[#BD8056] shadow-[0_12px_32px_rgba(0,0,0,0.28)]'
                 : 'border-[#F5F0E6]/18'
@@ -488,6 +490,8 @@ export function AcademicCommandCentre({
                 <img
                   src={portfolioData.research.laboratory.image}
                   alt="Autonomous Systems Laboratory"
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
@@ -505,7 +509,7 @@ export function AcademicCommandCentre({
                     key={pr.id}
                     type="button"
                     onClick={() => onNavigate('projects')}
-                    className="w-full text-left p-2.5 bg-[#173F35] border border-[#F5F0E6]/12 hover:border-[#BD8056] transition-colors"
+                    className="w-full text-left p-2.5 bg-[#173F35] dark:bg-[#0F201B] border border-[#F5F0E6]/12 hover:border-[#BD8056] transition-colors"
                   >
                     <div className="flex items-center justify-between gap-2 text-[11px]">
                       <span className="text-[#BD8056] font-mono tabular-nums">
@@ -545,7 +549,7 @@ export function AcademicCommandCentre({
             onMouseLeave={() => setHoveredPanel(null)}
             whileHover={prefersReduced ? undefined : { y: -3 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className={`lg:col-span-4 p-6 bg-[#1E3B33] border transition-all duration-200 flex flex-col justify-between space-y-5 ${
+            className={`lg:col-span-4 p-6 bg-[#1E3B33] dark:bg-[#142923] border transition-all duration-200 flex flex-col justify-between space-y-5 ${
               hoveredPanel === 'p4'
                 ? 'border-[#BD8056] shadow-[0_12px_32px_rgba(0,0,0,0.28)]'
                 : 'border-[#F5F0E6]/18'
@@ -568,7 +572,7 @@ export function AcademicCommandCentre({
               </div>
 
               {/* SVG Impact Ring + Statutory Boards */}
-              <div className="flex items-center gap-4 p-3.5 bg-[#173F35] border border-[#F5F0E6]/12">
+              <div className="flex items-center gap-4 p-3.5 bg-[#173F35] dark:bg-[#0F201B] border border-[#F5F0E6]/12">
                 <svg viewBox="0 0 64 64" className="w-16 h-16 shrink-0" aria-hidden="true">
                   <circle
                     cx="32"
@@ -647,7 +651,7 @@ export function AcademicCommandCentre({
             onMouseLeave={() => setHoveredPanel(null)}
             whileHover={prefersReduced ? undefined : { y: -3 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className={`lg:col-span-4 p-6 bg-[#1E3B33] border transition-all duration-200 flex flex-col justify-between space-y-5 ${
+            className={`lg:col-span-4 p-6 bg-[#1E3B33] dark:bg-[#142923] border transition-all duration-200 flex flex-col justify-between space-y-5 ${
               hoveredPanel === 'p5'
                 ? 'border-[#BD8056] shadow-[0_12px_32px_rgba(0,0,0,0.28)]'
                 : 'border-[#F5F0E6]/18'
@@ -677,6 +681,8 @@ export function AcademicCommandCentre({
                 <img
                   src={portfolioData.teaching.symposiumImage}
                   alt="International Engineering Symposium Keynote"
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
@@ -687,7 +693,7 @@ export function AcademicCommandCentre({
                 </div>
               </button>
 
-              <div className="p-3 bg-[#173F35] border border-[#F5F0E6]/12 space-y-1.5">
+              <div className="p-3 bg-[#173F35] dark:bg-[#0F201B] border border-[#F5F0E6]/12 space-y-1.5">
                 <div className="flex items-center gap-2 text-[11px] text-[#BD8056]">
                   <BookMarked className="w-3 h-3" aria-hidden="true" />
                   <span>Authored Monograph (2022)</span>
@@ -726,7 +732,7 @@ export function AcademicCommandCentre({
             onMouseLeave={() => setHoveredPanel(null)}
             whileHover={prefersReduced ? undefined : { y: -3 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className={`lg:col-span-4 p-6 bg-[#1E3B33] border transition-all duration-200 flex flex-col justify-between space-y-5 ${
+            className={`lg:col-span-4 p-6 bg-[#1E3B33] dark:bg-[#142923] border transition-all duration-200 flex flex-col justify-between space-y-5 ${
               hoveredPanel === 'p6'
                 ? 'border-[#BD8056] shadow-[0_12px_32px_rgba(0,0,0,0.28)]'
                 : 'border-[#F5F0E6]/18'
@@ -755,7 +761,7 @@ export function AcademicCommandCentre({
                     key={c.id}
                     type="button"
                     onClick={() => onNavigate('teaching')}
-                    className="p-2.5 text-left bg-[#173F35] border border-[#F5F0E6]/12 hover:border-[#BD8056] transition-colors"
+                    className="p-2.5 text-left bg-[#173F35] dark:bg-[#0F201B] border border-[#F5F0E6]/12 hover:border-[#BD8056] transition-colors"
                   >
                     <span className="font-mono text-[11px] text-[#BD8056]">{c.code}</span>
                     <p className="mt-0.5 text-xs font-medium text-[#F5F0E6] line-clamp-1">
@@ -766,7 +772,7 @@ export function AcademicCommandCentre({
               </div>
 
               {/* Office Hours & Consultation Preview */}
-              <div className="p-3 bg-[#173F35] border border-[#F5F0E6]/12 space-y-1.5">
+              <div className="p-3 bg-[#173F35] dark:bg-[#0F201B] border border-[#F5F0E6]/12 space-y-1.5">
                 <div className="flex items-center gap-2 text-[11px] text-[#BD8056]">
                   <Calendar className="w-3 h-3" aria-hidden="true" />
                   <span>Consultation &amp; Office Hours</span>
@@ -818,7 +824,7 @@ export function AcademicCommandCentre({
                   key={route}
                   type="button"
                   onClick={() => onNavigate(route)}
-                  className="group px-3 py-2.5 text-left bg-[#1E3B33]/80 border border-[#F5F0E6]/12 hover:border-[#BD8056] hover:bg-[#26332F] transition-colors flex items-center justify-between gap-2"
+                  className="group px-3 py-2.5 text-left bg-[#1E3B33]/80 dark:bg-[#142923]/90 border border-[#F5F0E6]/12 hover:border-[#BD8056] hover:bg-[#26332F] dark:hover:bg-[#1B352D] transition-colors flex items-center justify-between gap-2"
                 >
                   <span className="text-xs text-[#F5F0E6]/90 group-hover:text-[#F5F0E6] truncate">
                     <span className="font-mono text-[11px] text-[#BD8056] mr-1.5 tabular-nums">

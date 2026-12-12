@@ -42,7 +42,7 @@ export function AwardsPage({ onNavigate }: AwardsPageProps) {
       />
 
       {/* RECOGNITION SUMMARY BAND */}
-      <section className="bg-[#173F35] text-[#F5F0E6] border-b border-[#26332F]">
+      <section className="bg-[#173F35] dark:bg-[#0D1E19] text-[#F5F0E6] border-b border-[#26332F] dark:border-[#2C473F]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x lg:divide-[#F5F0E6]/15">
             <div className="lg:pr-8">
@@ -82,16 +82,16 @@ export function AwardsPage({ onNavigate }: AwardsPageProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
-              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8E5630]">
+              <p className="text-xs font-medium tracking-[0.14em] uppercase text-[#8E5630] dark:text-[#BD8056]">
                 01. Achievement Timeline
               </p>
-              <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#173F35]">
+              <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#173F35] dark:text-[#F5F0E6]">
                 Honours, Fellowships &amp; Commendations
               </h2>
             </div>
 
             <div
-              className="flex flex-wrap gap-1.5 p-1 bg-[#EDE6D8] border border-[#D8D0C2]"
+              className="flex flex-wrap gap-1.5 p-1 bg-[#EDE6D8] dark:bg-[#1A332C] border border-[#D8D0C2] dark:border-[#2C473F]"
               role="tablist"
               aria-label="Filter awards by category"
             >
@@ -106,8 +106,8 @@ export function AwardsPage({ onNavigate }: AwardsPageProps) {
                     onClick={() => setCategoryFilter(cat)}
                     className={`px-3 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                       active
-                        ? 'bg-[#173F35] text-[#F5F0E6]'
-                        : 'text-[#26332F]/80 hover:text-[#173F35]'
+                        ? 'bg-[#173F35] dark:bg-[#BD8056] text-[#F5F0E6] dark:text-[#132520]'
+                        : 'text-[#26332F]/80 dark:text-[#E7E1D6]/80 hover:text-[#173F35] dark:hover:text-[#F5F0E6]'
                     }`}
                   >
                     {cat === 'All' ? 'All Honours' : cat}
@@ -117,26 +117,30 @@ export function AwardsPage({ onNavigate }: AwardsPageProps) {
             </div>
           </Reveal>
 
-          <StaggerContainer className="divide-y divide-[#D8D0C2] border-y border-[#D8D0C2]">
+          <StaggerContainer className="divide-y divide-[#D8D0C2] dark:divide-[#2C473F] border-y border-[#D8D0C2] dark:border-[#2C473F]">
             {filteredAwards.map((aw) => (
               <StaggerItem
                 key={aw.id}
                 className="py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start"
               >
                 <div className="md:col-span-3 space-y-1">
-                  <span className="font-mono text-lg font-semibold text-[#8E5630] tabular-nums">
+                  <span className="font-mono text-lg font-semibold text-[#8E5630] dark:text-[#BD8056] tabular-nums">
                     {aw.year}
                   </span>
-                  <p className="text-xs font-medium text-[#173F35]">{aw.category}</p>
-                  <p className="text-xs text-[#26332F]/70">{aw.location}</p>
+                  <p className="text-xs font-medium text-[#173F35] dark:text-[#F5F0E6]">
+                    {aw.category}
+                  </p>
+                  <p className="text-xs text-[#26332F]/70 dark:text-[#E7E1D6]/70">{aw.location}</p>
                 </div>
 
                 <div className="md:col-span-9 space-y-2">
-                  <h3 className="font-serif text-2xl font-semibold text-[#173F35]">{aw.title}</h3>
-                  <p className="text-xs font-medium uppercase tracking-wider text-[#26332F]/75">
+                  <h3 className="font-serif text-2xl font-semibold text-[#173F35] dark:text-[#F5F0E6]">
+                    {aw.title}
+                  </h3>
+                  <p className="text-xs font-medium uppercase tracking-wider text-[#26332F]/75 dark:text-[#E7E1D6]/75">
                     Conferred by: {aw.conferringBody}
                   </p>
-                  <p className="text-sm sm:text-[15px] text-[#26332F]/85 leading-relaxed max-w-3xl pt-1">
+                  <p className="text-sm sm:text-[15px] text-[#26332F]/85 dark:text-[#E7E1D6]/85 leading-relaxed max-w-3xl pt-1">
                     {aw.citation}
                   </p>
                 </div>
@@ -144,7 +148,7 @@ export function AwardsPage({ onNavigate }: AwardsPageProps) {
             ))}
           </StaggerContainer>
 
-          <p className="text-xs text-[#26332F]/65">{profile.sampleNotice}</p>
+          <p className="text-xs text-[#26332F]/65 dark:text-[#E7E1D6]/65">{profile.sampleNotice}</p>
         </div>
       </section>
 

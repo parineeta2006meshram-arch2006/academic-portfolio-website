@@ -188,30 +188,33 @@ export function EditorialImage({
   className = '',
   imgClassName = '',
   aspectClass = 'aspect-[4/3]',
+  priority = false,
 }: EditorialImageProps) {
   const [failed, setFailed] = useState(false);
 
   return (
     <figure className={className}>
       <div
-        className={`relative overflow-hidden bg-[#EDE6D8] border border-[#D8D0C2] ${aspectClass}`}
+        className={`relative overflow-hidden bg-[#EDE6D8] dark:bg-[#1A332C] border border-[#D8D0C2] dark:border-[#2C473F] ${aspectClass}`}
       >
         {!failed ? (
           <img
             src={src}
             alt={alt}
+            loading={priority ? 'eager' : 'lazy'}
+            decoding="async"
             referrerPolicy="no-referrer"
             onError={() => setFailed(true)}
             className={`w-full h-full object-cover transition-transform duration-700 ease-out hover:scale-[1.03] ${imgClassName}`}
           />
         ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#EDE6D8] to-[#D8D0C2]">
-            <span className="font-serif text-lg text-[#173F35]">{alt}</span>
+          <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#EDE6D8] to-[#D8D0C2] dark:from-[#1A332C] dark:to-[#132520]">
+            <span className="font-serif text-lg text-[#173F35] dark:text-[#F5F0E6]">{alt}</span>
           </div>
         )}
       </div>
       {caption && (
-        <figcaption className="mt-2.5 text-xs font-serif italic text-[#26332F]/75 leading-relaxed">
+        <figcaption className="mt-2.5 text-xs font-serif italic text-[#26332F]/75 dark:text-[#E7E1D6]/75 leading-relaxed">
           {caption}
         </figcaption>
       )}

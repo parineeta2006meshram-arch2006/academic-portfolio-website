@@ -22,7 +22,7 @@ export function PublicationsPage({ onNavigate }: PublicationsPageProps) {
       />
 
       {/* BIBLIOMETRIC OVERVIEW */}
-      <section className="bg-[#173F35] text-[#F5F0E6] border-b border-[#26332F]">
+      <section className="bg-[#173F35] dark:bg-[#0D1E19] text-[#F5F0E6] border-b border-[#26332F] dark:border-[#2C473F]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-9">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-0 lg:divide-x lg:divide-[#F5F0E6]/15">
             {research.metrics.slice(0, 4).map((m) => (

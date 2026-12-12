@@ -23,7 +23,7 @@ export function Footer({ onNavigate, onOpenCV }: FooterProps) {
   };
 
   return (
-    <footer className="bg-[#173F35] text-[#F5F0E6] border-t border-[#26332F]">
+    <footer className="bg-[#173F35] dark:bg-[#0B1915] text-[#F5F0E6] border-t border-[#26332F] dark:border-[#2C473F]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-[#F5F0E6]/15">
           {/* Column 1: Profile & Institution */}
@@ -170,14 +170,58 @@ export function Footer({ onNavigate, onOpenCV }: FooterProps) {
           </div>
         </div>
 
-        {/* Bottom Copyright & Attribution */}
-        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#F5F0E6]/65">
+        {/* Dedicated Development Credits Band (Text-Only) */}
+        <div className="pt-8 pb-6 border-b border-[#F5F0E6]/15">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start md:items-center">
+            <div className="md:col-span-5 space-y-1">
+              <p className="text-[11px] font-mono font-semibold tracking-[0.16em] uppercase text-[#BD8056]">
+                DEVELOPED UNDER
+              </p>
+              <div>
+                <a
+                  href="https://www.dypcoei.edu.in/incubation-centre/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2 font-serif text-lg sm:text-xl font-semibold text-[#F5F0E6] tracking-wide hover:text-[#BD8056] hover:underline underline-offset-4 decoration-[#BD8056]/80 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#BD8056]"
+                >
+                  <span>DYPCOEI Incubation Center</span>
+                  <span
+                    aria-hidden="true"
+                    className="text-base sm:text-lg text-[#BD8056] transition-transform duration-200 group-hover:translate-x-1"
+                  >
+                    →
+                  </span>
+                </a>
+              </div>
+            </div>
+
+            <div className="md:col-span-7 md:border-l md:border-[#F5F0E6]/15 md:pl-8 space-y-1.5">
+              <p className="text-[11px] font-mono font-semibold tracking-[0.16em] uppercase text-[#BD8056]">
+                DEVELOPED BY
+              </p>
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm sm:text-base font-medium text-[#F5F0E6]">
+                <span>Parth Shahare</span>
+                <span className="text-[#BD8056]/70" aria-hidden="true">
+                  |
+                </span>
+                <span>Sonakshi Nazarkar</span>
+                <span className="text-[#BD8056]/70" aria-hidden="true">
+                  |
+                </span>
+                <span>Parineeta Meshram</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Copyright Row */}
+        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#F5F0E6]/65">
           <p>
             © {new Date().getFullYear()} {portfolioData.profile.shortName}. Academic Portfolio &amp;
             Institutional Archive.
           </p>
-          <p className="text-[#F5F0E6]/80 font-medium tracking-wide">
-            Designed by DYPCOEI Incubation Centre
+          <p className="text-[#F5F0E6]/75">
+            {portfolioData.profile.institution}
           </p>
         </div>
       </div>
