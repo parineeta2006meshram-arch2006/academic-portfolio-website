@@ -1,0 +1,220 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, useInView, useReducedMotion, useScroll, useSpring } from 'motion/react';
+
+const EDITORIAL_EASE = [0.16, 1, 0.3, 1] as const;
+
+export function ScrollProgressBar() {
+  const prefersReduced = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 240,
+    damping: 32,
+    restDelta: 0.001,
+  });
+
+  if (prefersReduced) {
+    return null;
+  }
+
+  return (
+    <motion.div
+      aria-hidden="true"
+      className="fixed top-0 left-0 right-0 h-[2px] bg-[#BD8056] origin-left z-50 pointer-events-none"
+      style={{ scaleX }}
+    />
+  );
+}
+
+interface RevealProps {
+  children: React.ReactNode;
+  className?: string;
+  delay?: number;
+  yOffset?: number;
+}
+
+export function Reveal({ children, className = '', delay = 0, yOffset = 18 }: RevealProps) {
+  const prefersReduced = useReducedMotion();
+
+  if (prefersReduced) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: yOffset }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.52, delay, ease: EDITORIAL_EASE }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+interface StaggerListProps {
+  children: React.ReactNode;
+  className?: string;
+  staggerDelay?: number;
+}
+
+export function StaggerContainer({
+  children,
+  className = '',
+  staggerDelay = 0.07,
+}: StaggerListProps) {
+  const prefersReduced = useReducedMotion();
+
+  if (prefersReduced) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <motion.div
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.08 }}
+      variants={{
+        hidden: {},
+        visible: {
+          transition: {
+            staggerChildren: staggerDelay,
+          },
+        },
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function StaggerItem({
+  children,
+  className = '',
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  const prefersReduced = useReducedMotion();
+
+  if (prefersReduced) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <motion.div
+      variants={{
+        hidden: { opacity: 0, y: 16 },
+        visible: {
+          opacity: 1,
+          y: 0,
+          transition: { duration: 0.45, ease: EDITORIAL_EASE },
+        },
+      }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+interface CountUpProps {
+  value: number;
+  prefix?: string;
+  suffix?: string;
+  durationMs?: number;
+}
+
+export function CountUpNumber({
+  value,
+  prefix = '',
+  suffix = '',
+  durationMs = 1100,
+}: CountUpProps) {
+  const ref = useRef<HTMLSpanElement | null>(null);
+  const isInView = useInView(ref, { once: true, amount: 0.4 });
+  const prefersReduced = useReducedMotion();
+  const [displayValue, setDisplayValue] = useState<number>(prefersReduced ? value : 0);
+
+  useEffect(() => {
+    if (prefersReduced) {
+      setDisplayValue(value);
+      return;
+    }
+    if (!isInView) return;
+
+    let frameId = 0;
+    const startTime = performance.now();
+
+    const tick = (now: number) => {
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / durationMs, 1);
+      // Ease out cubic
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplayValue(Math.round(eased * value));
+      if (progress < 1) {
+        frameId = requestAnimationFrame(tick);
+      }
+    };
+
+    frameId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frameId);
+  }, [isInView, value, durationMs, prefersReduced]);
+
+  return (
+    <span ref={ref} className="tabular-nums">
+      {prefix}
+      {displayValue.toLocaleString()}
+      {suffix}
+    </span>
+  );
+}
+
+interface EditorialImageProps {
+  src: string;
+  alt: string;
+  caption?: string;
+  className?: string;
+  imgClassName?: string;
+  aspectClass?: string;
+  priority?: boolean;
+}
+
+export function EditorialImage({
+  src,
+  alt,
+  caption,
+  className = '',
+  imgClassName = '',
+  aspectClass = 'aspect-[4/3]',
+}: EditorialImageProps) {
+  const [failed, setFailed] = useState(false);
+
+  return (
+    <figure className={className}>
+      <div
+        className={`relative overflow-hidden bg-[#EDE6D8] border border-[#D8D0C2] ${aspectClass}`}
+      >
+        {!failed ? (
+          <img
+            src={src}
+            alt={alt}
+            referrerPolicy="no-referrer"
+            onError={() => setFailed(true)}
+            className={`w-full h-full object-cover transition-transform duration-700 ease-out hover:scale-[1.03] ${imgClassName}`}
+          />
+        ) : (
+          <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#EDE6D8] to-[#D8D0C2]">
+            <span className="font-serif text-lg text-[#173F35]">{alt}</span>
+          </div>
+        )}
+      </div>
+      {caption && (
+        <figcaption className="mt-2.5 text-xs font-serif italic text-[#26332F]/75 leading-relaxed">
+          {caption}
+        </figcaption>
+      )}
+    </figure>
+  );
+}
