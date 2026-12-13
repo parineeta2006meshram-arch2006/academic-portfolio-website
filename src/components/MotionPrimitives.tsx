@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useInView, useReducedMotion, useScroll, useSpring } from 'motion/react';
+import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useSpring } from 'motion/react';
+import { ArrowUp } from 'lucide-react';
 
 const EDITORIAL_EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -221,3 +222,41 @@ export function EditorialImage({
     </figure>
   );
 }
+
+export function BackToTopButton() {
+  const prefersReduced = useReducedMotion();
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setVisible(window.scrollY > 320);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const handleScrollTop = () => {
+    window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+  };
+
+  return (
+    <AnimatePresence>
+      {visible && (
+        <motion.button
+          type="button"
+          onClick={handleScrollTop}
+          aria-label="Back to top"
+          title="Back to top"
+          initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 12 }}
+          transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
+          className="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2 px-3.5 py-2.5 bg-[#173F35] dark:bg-[#1B332D] text-[#F5F0E6] border border-[#BD8056]/75 shadow-lg hover:bg-[#26332F] dark:hover:bg-[#23423A] hover:border-[#BD8056] transition-colors text-xs font-medium tracking-wide focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#BD8056]"
+        >
+          <ArrowUp className="w-3.5 h-3.5 text-[#BD8056]" aria-hidden="true" />
+          <span className="hidden sm:inline">Back to Top</span>
+        </motion.button>
+      )}
+    </AnimatePresence>
+  );
+}
+

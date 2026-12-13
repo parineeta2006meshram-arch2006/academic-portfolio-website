@@ -11,7 +11,7 @@ import { PAGE_META } from './config/navigation';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { CVModal } from './components/CVModal';
-import { ScrollProgressBar } from './components/MotionPrimitives';
+import { BackToTopButton, ScrollProgressBar } from './components/MotionPrimitives';
 import { HomePage } from './pages/HomePage';
 import { AboutPage } from './pages/AboutPage';
 import { LeadershipPage } from './pages/LeadershipPage';
@@ -140,6 +140,7 @@ export default function App() {
       <Footer onNavigate={handleNavigate} onOpenCV={() => setCvModalOpen(true)} />
 
       <CVModal open={cvModalOpen} onClose={() => setCvModalOpen(false)} />
+      <BackToTopButton />
     </div>
   );
 }

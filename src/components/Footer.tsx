@@ -170,48 +170,22 @@ export function Footer({ onNavigate, onOpenCV }: FooterProps) {
           </div>
         </div>
 
-        {/* Dedicated Development Credits Band (Text-Only) */}
-        <div className="pt-8 pb-6 border-b border-[#F5F0E6]/15">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start md:items-center">
-            <div className="md:col-span-5 space-y-1">
-              <p className="text-[11px] font-mono font-semibold tracking-[0.16em] uppercase text-[#BD8056]">
-                DEVELOPED UNDER
-              </p>
-              <div>
-                <a
-                  href="https://www.dypcoei.edu.in/incubation-centre/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 font-serif text-lg sm:text-xl font-semibold text-[#F5F0E6] tracking-wide hover:text-[#BD8056] hover:underline underline-offset-4 decoration-[#BD8056]/80 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#BD8056]"
-                >
-                  <span>DYPCOEI Incubation Center</span>
-                  <span
-                    aria-hidden="true"
-                    className="text-base sm:text-lg text-[#BD8056] transition-transform duration-200 group-hover:translate-x-1"
-                  >
-                    →
-                  </span>
-                </a>
-              </div>
-            </div>
-
-            <div className="md:col-span-7 md:border-l md:border-[#F5F0E6]/15 md:pl-8 space-y-1.5">
-              <p className="text-[11px] font-mono font-semibold tracking-[0.16em] uppercase text-[#BD8056]">
-                DEVELOPED BY
-              </p>
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm sm:text-base font-medium text-[#F5F0E6]">
-                <span>Parth Shahare</span>
-                <span className="text-[#BD8056]/70" aria-hidden="true">
-                  |
-                </span>
-                <span>Sonakshi Nazarkar</span>
-                <span className="text-[#BD8056]/70" aria-hidden="true">
-                  |
-                </span>
-                <span>Parineeta Meshram</span>
-              </div>
-            </div>
-          </div>
+        {/* Institutional Design Credit Band (Text-Only) */}
+        <div className="pt-7 pb-6 border-b border-[#F5F0E6]/15">
+          <a
+            href="https://www.dypcoei.edu.in/incubation-centre/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2 font-serif text-base sm:text-lg font-medium text-[#F5F0E6] tracking-wide hover:text-[#BD8056] hover:underline underline-offset-4 decoration-[#BD8056]/80 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#BD8056]"
+          >
+            <span>Designed by Incubation Center, DYPCOEI</span>
+            <span
+              aria-hidden="true"
+              className="text-base sm:text-lg text-[#BD8056] transition-transform duration-200 group-hover:translate-x-1"
+            >
+              →
+            </span>
+          </a>
         </div>
 
         {/* Bottom Copyright Row */}

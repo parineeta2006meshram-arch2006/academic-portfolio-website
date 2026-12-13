@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F8F9FA;
+    color: #0F172A;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  html.dark {
+    background-color: #0B0F17;
+    color: #F1F5F9;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto !important;
+    }
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  .editorial-dropcap::first-letter {
+    font-family: var(--font-serif);
+    float: left;
+    font-size: 3.1rem;
+    line-height: 0.85;
+    padding-top: 0.12rem;
+    padding-right: 0.55rem;
+    font-weight: 600;
+    color: #1D4ED8;
+  }
+
+  html.dark .editorial-dropcap::first-letter {
+    color: #60A5FA;
+  }
+}

@@ -466,6 +466,13 @@ export function HomePage({ onNavigate, onOpenCV }: HomePageProps) {
               </button>
               <a
                 href="#academic-command-centre"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById('academic-command-centre')?.scrollIntoView({
+                    behavior: prefersReduced ? 'auto' : 'smooth',
+                    block: 'start',
+                  });
+                }}
                 className="inline-flex items-center gap-2 px-4 py-2.5 border border-[#F5F0E6]/25 text-[#F5F0E6]/85 text-xs font-medium hover:border-[#F5F0E6] hover:text-[#F5F0E6] transition-colors whitespace-nowrap"
               >
                 <span>Command Centre ↓</span>
